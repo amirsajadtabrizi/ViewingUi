@@ -1,0 +1,75 @@
+<div class="card">
+  <div class="actions">
+    @if (!(isRecording() || isPaused())) {
+      <button (click)="start()" [disabled]="isRecording() || isPaused()">
+        <svg class="record">
+          <use xlink:href="#record-circle"></use>
+        </svg>
+      </button>
+    } @else if (isRecording()) {
+      <button (click)="pause()" [disabled]="!isRecording()">
+        <svg class="pause">
+          <use xlink:href="#pause-circle"></use>
+        </svg>
+      </button>
+    } @else if (isPaused()) {
+      <button (click)="resume()" [disabled]="!isPaused()">
+        <svg class="record">
+          <use xlink:href="#record-circle"></use>
+        </svg>
+      </button>
+    }
+
+    <button (click)="stop()" [disabled]="!isRecording() && !isPaused()">
+      <svg class="stop">
+        <use xlink:href="#stop-circle"></use>
+      </svg>
+    </button>
+  </div>
+
+  <!-- 🔹 ویژوالایزر روی canvas -->
+  <div class="visualizer">
+    <canvas #canvas width="400" height="80"></canvas>
+  </div>
+
+  @if (audioUrl()) {
+    <div class="player mat-elevation-z2">
+      <div class="slider">
+
+        <mat-slider
+          class="time-slider"
+          [min]="0"
+          [max]="duration()"
+          [step]="duration() > 0 ? duration() / 500 : 0.1"
+        [discrete]="false">
+        <input
+          matSliderThumb
+          [value]="currentTime()"
+          (input)="previewSeek($event)"
+          (change)="commitSeek($event)"
+        />
+        </mat-slider>
+
+        <svg class="play-pause" (click)="togglePlay()">
+          <use [attr.xlink:href]="playing() ? '#pause-circle' : '#play-circle'"></use>
+        </svg>
+
+      </div>
+
+      <span class="time-label">
+        {{ format(currentTime()) }} / {{ format(duration()) }}
+      </span>
+
+      <div class="btn-action">
+        <app-action-button class="gap-8" [actions]="footerActions"></app-action-button>
+      </div>
+
+      <audio
+        #player
+        [src]="audioUrl()"
+        (loadedmetadata)="onLoadedMetadata()"
+        (ended)="onEnded()"
+      ></audio>
+    </div>
+  }
+</div>

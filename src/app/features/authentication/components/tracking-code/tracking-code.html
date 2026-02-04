@@ -1,0 +1,22 @@
+<div class="main-container" dir="rtl">
+
+  <div class="card">
+    <div class="header"></div>
+    <div class="body">
+      <div class="form">
+        <app-form class="w-100" [formArrayContent]="loginFormElements" (formCreated)="getForm($event)"></app-form>
+
+        <div class="actions">
+          <app-action-button class="w-100" [actions]="footerActions"></app-action-button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  @let load = loading();
+  @if (load) {
+    <app-spinner-overlay></app-spinner-overlay>
+  }
+
+</div>

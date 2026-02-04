@@ -1,0 +1,13 @@
+<div class="custom-radio-button" [class]="field.gridCssClass" [formGroup]="form">
+  <label *ngIf="field.label" id="example-radio-group-label">{{field.label}}</label>
+  <mat-radio-group
+    aria-labelledby="example-radio-group-label"
+    class="example-radio-group"
+    [formControlName]="field.key">
+    <ng-container *ngIf="field && field.list">
+      <mat-radio-button class="example-radio-button" *ngFor="let item of field.list" [value]="item.value">
+        {{item.label}}
+      </mat-radio-button>
+    </ng-container>
+  </mat-radio-group>
+</div>

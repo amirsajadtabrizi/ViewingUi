@@ -1,0 +1,51 @@
+<div [class]="field.gridCssClass">
+  <label *ngIf="field.label" [class.label-flex]="selectedValueNotFound">
+    <span>{{field.label}}</span>
+    <span class="pl-8px" *ngIf="selectedValueNotFound">{{selectedValueNotFound}}</span>
+  </label>
+  <div *ngIf="field.hasDisabledInput; else normalSelect" class="has-disabled-input">
+    <mat-form-field appearance="outline">
+      <input appAutocompleteOff matInput
+             value="{{field.disabledInputValue}}"
+             disabled>
+    </mat-form-field>
+    <mat-form-field *ngIf="field.editable" class="demo-full-width margin-top" [formGroup]="form" appearance="outline">
+      <mat-select [formControlName]="field.key" #select
+                  [placeholder]="field.placeHolder ? field.placeHolder : ''"
+                  (selectionChange)="onSelectionChange($event.value, select)">
+        <ng-container *ngIf="field.dropDownValueField && field.dropDownDescriptionField" >
+          <mat-option *ngFor="let item of optionList$ | async"
+                      [disabled]="item.disabled"
+                      [value]="item[field.dropDownValueField]">
+            {{item[field.dropDownDescriptionField]}}
+          </mat-option>
+        </ng-container>
+
+      </mat-select>
+      <ng-container *ngFor="let validation of field.validators;" ngProjectAs="mat-error">
+        <mat-error *ngIf="form.get(field.key)?.hasError(validation.name)">{{validation.message}}</mat-error>
+      </ng-container>
+    </mat-form-field>
+  </div>
+
+  <ng-template #normalSelect>
+    <mat-form-field class="demo-full-width margin-top" [formGroup]="form" appearance="outline">
+      <mat-select [formControlName]="field.key" #select
+                  [placeholder]="field.placeHolder ? field.placeHolder : ''"
+                  (selectionChange)="onSelectionChange($event.value, select)">
+        <ng-container *ngIf="field.dropDownValueField && field.dropDownDescriptionField" >
+          <mat-option *ngFor="let item of optionList$ | async"
+                      [disabled]="item.disabled"
+                      [value]="item[field.dropDownValueField]">
+            {{item[field.dropDownDescriptionField]}}
+          </mat-option>
+        </ng-container>
+
+      </mat-select>
+      <ng-container *ngFor="let validation of field.validators;" ngProjectAs="mat-error">
+        <mat-error *ngIf="form.get(field.key)?.hasError(validation.name)">{{validation.message}}</mat-error>
+      </ng-container>
+    </mat-form-field>
+  </ng-template>
+
+</div>

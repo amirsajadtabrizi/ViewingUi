@@ -1,0 +1,114 @@
+.additional-selection-main {
+  width: 100%;
+  height: 100%;
+  position:absolute;
+  top: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+}
+
+.additional-selection {
+  display: block; /* Ensure the child behaves like a block-level element */
+  overflow: hidden; /* Prevent overflow within the child */
+  white-space: nowrap; /* Keep text on a single line */
+  text-overflow: ellipsis; /* Add ellipsis to overflowing text */
+}
+
+.main-dropdown {
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #E0E3EB;
+    -webkit-transition: .4s;
+    transition: .4s;
+    border-radius: 16px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+    border-radius: 50%;
+  }
+
+  input:checked + .slider {
+    background-color: #448AFF;
+  }
+
+  input:checked:disabled + .slider {
+    background-color: rgba(#448AFF, .4);
+  }
+
+  input:disabled + .slider {
+    background-color: rgba(#E0E3EB, .4);
+  }
+
+  input:focus + .slider {
+    box-shadow: 0 0 1px transparent;
+  }
+
+  input:checked + .slider:before {
+    -webkit-transform: translateX(14px);
+    -ms-transform: translateX(14px);
+    transform: translateX(14px);
+  }
+
+  .prefix {
+    padding-left: 5px;
+    font-weight: 400;
+  }
+
+  .suffix {
+    padding-right: 5px;
+    font-weight: 400;
+  }
+
+  .main-checkbox {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .parent-checkbox {
+      padding: 5px 8px;
+    }
+
+    .list-checkbox {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+
+      .item-checkbox {
+        padding: 5px 16px;
+      }
+
+    }
+  }
+}

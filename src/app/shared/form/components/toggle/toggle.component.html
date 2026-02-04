@@ -1,0 +1,13 @@
+<div [class]="field.gridCssClass">
+  <label *ngIf="field.label">{{field.label}}</label>
+  <div class="toggle" [formGroup]="form">
+    <span class="prefix" *ngIf="field.maskPrefix">{{field.maskPrefix}}</span>
+    <label class="switch">
+      <input type="checkbox"
+             [value]="field.value"
+             [formControlName]="field.key">
+      <span class="slider round"></span>
+    </label>
+    <span class="suffix" *ngIf="field.maskSuffix">{{field.maskSuffix}}</span>
+  </div>
+</div>

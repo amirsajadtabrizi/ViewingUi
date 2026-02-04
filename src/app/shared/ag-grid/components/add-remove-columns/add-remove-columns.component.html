@@ -1,0 +1,47 @@
+<div id="add-remove-columns">
+  <div class="grid-more"
+       (click)="toggleMenu()"
+       matTooltip="نمایش یا حذف ستون"
+       matTooltipPosition="right">
+    <svg viewBox="0 0 16 16">
+      <use xlink:href="#more-vertical"></use>
+    </svg>
+  </div>
+
+  <div *ngIf="showDropDown" class="drop-down mat-form-field-without-error">
+
+    <form>
+      <mat-form-field appearance="outline">
+        <input matInput
+               placeholder="جستجو"
+               type="text"
+               [formControl]="searchFormControl">
+
+        <div class="search-icon">
+          <svg viewBox="0 0 24 24">
+            <use xlink:href="#search"></use>
+          </svg>
+        </div>
+      </mat-form-field>
+
+      <div class="options">
+        <div class="row-option" *ngFor="let option of filteredColumns | async">
+          <div class="custom-checkbox">
+            <input type="checkbox"
+                   [id]="option.title"
+                   [disabled]="option.isDisabled"
+                   (change)="onChangeSelect(option)"
+                   [checked]="option.isSelected"
+                   [class.disabled]="option.isDisabled">
+            <label [for]="option.title">
+            </label>
+            <span style="margin-right: 10px">{{option.title}}</span>
+          </div>
+        </div>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+

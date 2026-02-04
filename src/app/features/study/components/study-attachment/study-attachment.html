@@ -1,0 +1,34 @@
+<div class="main-container" dir="ltr">
+
+  <div class="header" appDraggable>
+    <div class="header-title">
+      <svg>
+        <use xlink:href="#document-upload"></use>
+      </svg>
+      <span>Template {{data.name}}</span>
+    </div>
+    <div class="header-icon" (click)="closeDialog()">
+      <svg>
+        <use xlink:href="#x"></use>
+      </svg>
+    </div>
+  </div>
+
+  <div class="body">
+    @if (loading()) {
+      <app-spinner-overlay></app-spinner-overlay>
+    }
+
+    <app-file-uploader [(files)]="files"
+                       [data]="bodyUploadService"
+                       [getAttachmentService]="getService"
+                       [uploadAttachmentService]="uploadService"
+                       [deleteAttachmentService]="deleteService"
+                       [downloadAttachmentService]="downloadService"
+                       [disableReloadAction]="loading()"
+                       (emitLoading)="loading.set($event)"
+                       (emitReLoading)="getData()"
+                       [errorRequest]="errorRequest()"></app-file-uploader>
+  </div>
+
+</div>

@@ -1,0 +1,13 @@
+<div class="normal-tabs" [style.justify-content]="position" [class]="tabClass">
+  <ng-container *ngFor="let tab of tabs">
+    <div [class.active]="tab['isActive']"
+         [class]="tabClassCustom"
+         [class.has-badge]="tab['badge$'] | async"
+         (click)="setIsActiveTab(tab)">
+      <span>{{tab.label}}</span>
+      <span class="tab-badge" *ngIf="tab['badge$'] | async">{{tab['badge$'] | async}}</span>
+    </div>
+  </ng-container>
+</div>
+
+<ng-template #view></ng-template>

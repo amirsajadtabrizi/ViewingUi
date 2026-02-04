@@ -1,0 +1,24 @@
+.custom-header-calendar {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+
+  div {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.header-label {
+  font-weight: 400;
+  font-size: 14px;
+  text-align: center;
+  padding-bottom: 3px;
+  cursor: pointer;
+}
+
+.month-label {
+  width: 58px;
+}

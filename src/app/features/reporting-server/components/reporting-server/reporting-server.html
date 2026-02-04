@@ -1,0 +1,12 @@
+<div class="main-container">
+  <div class="header">
+    <div class="title">Reporting Server</div>
+    <div>
+      <app-action-button [actions]="headerAction"></app-action-button>
+    </div>
+  </div>
+  <div class="body">
+    @let refresh = this.refreshGrid();
+    <app-reporting-server-grid [refreshGrid]="refresh"></app-reporting-server-grid>
+  </div>
+</div>

@@ -1,0 +1,124 @@
+:host {
+  width: 100%;
+
+  .card {
+    //padding: 1rem;
+    //border: 1px solid #ddd;
+    //border-radius: 1rem;
+    //max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .actions {
+    display: flex;
+    //justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  button {
+    padding: 0;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: var(--white);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 11px;
+    display: flex;
+    //flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+
+    svg {
+      width: 38px;
+      height: 38px;
+
+    }
+
+    .record {
+      fill: var(--red);
+    }
+
+    .pause {
+      fill: var(--blueNew);
+    }
+
+    .stop {
+      fill: var(--green-1);
+    }
+
+    &:disabled {
+      //background: var(--disabledBg);
+      //color: var(--disabledText);
+      cursor: not-allowed;
+      svg {
+        fill: var(--disabledText) !important;
+      }
+    }
+  }
+
+  /* 🔹 ویژوالایزر */
+  .visualizer {
+    width: 100%;
+    height: 80px;
+    //background: var(--white);
+    //border: 1px solid #ddd;
+    //border-radius: .5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .visualizer canvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  .player {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    //gap: 4px;
+    //padding: 8px;
+    //border-radius: 8px;
+    //background: #f8f9fa;
+
+    .slider {
+      width: 100%;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+
+      .time-slider {
+        flex: 1 1 auto;
+      }
+
+      .play-pause {
+        width: 38px;
+        height: 38px;
+        fill: var(--blueNew);
+      }
+    }
+
+    .time-label {
+      font-family: monospace;
+      font-size: 0.85rem;
+      padding-left: 8px;
+      //min-width: 80px;
+      //text-align: center;
+    }
+
+    .btn-action {
+      padding-top: 16px;
+    }
+  }
+}

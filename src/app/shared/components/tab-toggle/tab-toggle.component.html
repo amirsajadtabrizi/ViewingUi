@@ -1,0 +1,11 @@
+<div class="d-flex-row" [style.justify-content]="position" [class]="tabClass">
+  <div class="tabs">
+    <ng-container *ngFor="let tab of tabs">
+      <input [formControl]="tabFormControl" [name]="tabClass" type="radio" [id]="tab.id" [value]="tab.id">
+      <label [style.width.px]="maxWidth$ | async" class="tab--toggle" [for]="tab.id" [class.active]="tabToggle && tab.isActive">{{tab.label}}</label>
+    </ng-container>
+    <span class="glider" [style.width.px]="maxWidth$ | async"></span>
+  </div>
+</div>
+
+<ng-template #view></ng-template>

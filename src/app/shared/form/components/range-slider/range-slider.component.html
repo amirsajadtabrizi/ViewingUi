@@ -1,0 +1,87 @@
+<div class="custom-mat-input" [class]="field.gridCssClass">
+    @if (field.label) {
+        <label>{{field.label}}</label>
+    }
+    @if (form && field && field.hasOwnProperty('max') && field.hasOwnProperty('min')) {
+      <mat-form-field class="input-form-field"
+                      [id]="field.key"
+                      [matMenuTriggerFor]="menu"
+                      (menuOpened)="openMenu = true"
+                      (menuClosed)="closeDropdown()"
+                      [formGroup]="form"
+                      appearance="outline">
+        <input matInput
+               readonly
+               [placeholder]="field.placeHolder ? field.placeHolder : ''"
+               type="text"
+               [formControl]="mainFormControl"
+               [class]="field.inputClass">
+      </mat-form-field>
+      <mat-menu #menu="matMenu" class="range-drop-down">
+        @if(openMenu) {
+          <div class="range" (click)="$event.stopPropagation();">
+            <div class="range-main">
+              <div>انتخاب بازه</div>
+              <div class="range-slider">
+                <div class="range-slider-label">
+                  <span>کمترین</span>
+                  <span>بیشترین</span>
+                </div>
+                <mat-slider
+                  [min]="min"
+                  [max]="max"
+                  [step]="field.step"
+                  [discrete]="field.thumbLabel"
+                  class="custom-range-slider">
+                  <input [(ngModel)]="minValue" (input)="fromFormControl.setValue(String(minValue))" matSliderStartThumb #startThumb="matSliderRangeThumb">
+                  <input [(ngModel)]="maxValue" (input)="toFormControl.setValue(String(maxValue))" matSliderEndThumb #endThumb="matSliderRangeThumb">
+                </mat-slider>
+              </div>
+              <div class="custom-range-input">
+                <span>از</span>
+                <mat-form-field class="slider-start-thumb"
+                                appearance="outline">
+                  <input dir="ltr"
+                         class="text-align-right without-error"
+                         #inputFrom
+                         matInput
+                         (input)="onlyNumber(inputFrom, 'from', startThumb.value, endThumb.value)"
+                         [formControl]="fromFormControl">
+
+                  @if (fromFormControl.hasError('required')) {
+                    <mat-error class="error">الزامی است!</mat-error>
+                  }
+                  @if (fromFormControl.hasError('minMax') || fromFormControl.hasError('lesser') && !fromFormControl.hasError('required')) {
+                    <mat-error class="error">نامعتبر!</mat-error>
+                  }
+                </mat-form-field>
+
+                <span>تا</span>
+
+                <mat-form-field class="slider-end-thumb"
+                                appearance="outline">
+                  <input dir="ltr"
+                         class="text-align-right without-error"
+                         #inputTo
+                         (input)="onlyNumber(inputTo, 'to', startThumb.value, endThumb.value)"
+                         matInput
+                         [formControl]="toFormControl">
+
+                  @if (toFormControl.hasError('required')) {
+                    <mat-error class="error">الزامی است!</mat-error>
+                  }
+                  @if (toFormControl.hasError('minMax') || toFormControl.hasError('greater') && !toFormControl.hasError('required')) {
+                    <mat-error class="error">نامعتبر!</mat-error>
+                  }
+                </mat-form-field>
+
+              </div>
+
+            </div>
+            <mat-divider></mat-divider>
+            <app-action-button [actions]="footerActions"></app-action-button>
+          </div>
+        }
+      </mat-menu>
+    }
+</div>

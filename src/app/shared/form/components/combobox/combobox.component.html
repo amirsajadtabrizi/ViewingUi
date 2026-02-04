@@ -1,0 +1,125 @@
+<div *ngIf="form"
+     [class]="field.gridCssClass"
+     [class.search-box-animation]="field.searchBoxAnimation"
+     class="custom-dropdown">
+  <label *ngIf="field.label">{{field.label}}</label>
+  <mat-form-field appearance="outline" [id]="field.key" [formGroup]="form" [class.open-input]="openInput" [class.close-input]="!openInput">
+
+
+    <mat-chip-grid #chipGrid [formControl]="chipControl" [disableControl]="form.controls[field.key].disabled" style="width: 100%;">
+      <ng-container *ngIf="field.multiple && field.hasMatChip">
+        <mat-chip *ngFor="let selectedOption of selectedOptions" (removed)="remove(selectedOption)">
+          {{selectedOption[dropDownDescriptionField]}}
+          <button *ngIf="!form.controls[field.key].disabled" matChipRemove [attr.aria-label]="'remove ' + selectedOption">
+            <svg stroke="var(--text)" fill="none" width="16" height="16" stroke-width="1.5">
+              <use xlink:href="#x"></use>
+            </svg>
+          </button>
+        </mat-chip>
+      </ng-container>
+      <input #dropDownInput
+             [disableControl]="form.controls[field.key].disabled"
+             (keyup)="search($event)"
+             (focus)="setFilteredOptions()"
+             [matChipInputFor]="chipGrid"
+             [formControl]="inputControl"
+             [matAutocomplete]="auto"
+             [placeholder]="((field.searchBoxAnimation && openInput && field.placeHolder) || (!field.searchBoxAnimation && field.placeHolder)) && form.controls[field.key].enabled ? field.placeHolder : ''"
+      />
+      <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selected($event)" (closed)="closeDropDown()">
+
+        <ng-container *ngIf="field.tabCombobox">
+
+          <app-tab-form style="padding: 8px"
+                        [id]="createId('tab')"
+                        [tabs]="field.tabCombobox"
+                        (activeTab)="setActiveTab($event)"
+                        [tabClass]="'tab-combobox'"
+                        [position]="'start'"></app-tab-form>
+
+        </ng-container>
+
+        <ng-container *ngIf="field.dropDownColumns">
+          <div *ngIf="field.dropDownColumns[0].headerName && field.dropDownColumns[0].headerName !== ''"
+               [id]="createId('header')"
+               class="row-header">
+            <ng-container *ngFor="let column of field.dropDownColumns">
+              <div *ngIf="column['headerName'] !== ''"
+                   [style.flex]="mathTrunc(100, field.dropDownColumns.length)"
+                   class="column-header">
+                {{column['headerName']}}
+              </div>
+            </ng-container>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="field.dropDownValueField && field.dropDownColumns">
+          <div class="main-options" [class]="field.tabCombobox ? 'max-height-160' : 'max-height-202'" [id]="createId('options')">
+            <mat-option *ngFor="let option of filteredOptions$ | async"
+                        [id]="createId('option')"
+                        class="custom-mat-option"
+                        [disabled]="option.disabled"
+                        [class.option-search-box]="field.searchBoxAnimation"
+                        [class]="_allowSelection(option)"
+                        [value]="option[field.dropDownValueField]"
+                        [class.mdc-list-item--selected]="option.selected"
+                        [class.multi-column]="field.dropDownColumns.length > 1">
+              <ng-container *ngIf="option == 'موردی یافت نشد.'">
+                <div>{{option}}</div>
+              </ng-container>
+              <div *ngIf="option.hasOwnProperty('src')" class="company-brand">
+                <ng-container *ngIf="option['logoExist']; else noLogo">
+                  <img [src]="option['src']" alt="brand" />
+                </ng-container>
+                <ng-template #noLogo>
+                  <span class="letter-brand">{{ option[field.dropDownColumns[0].field].charAt(0) }}</span>
+                </ng-template>
+              </div>
+              <ng-container *ngIf="field.dropDownColumns">
+                <ng-container *ngFor="let column of field.dropDownColumns">
+                  <div *ngIf="column['headerName'] !== ''"
+                       class="column-field"
+                       [style.text-align]="field.dropDownColumns.length == 1 ? 'start' : ''"
+                       [style.flex]="mathTrunc(100, field.dropDownColumns.length)">
+                    <div [style.line-height]="option['src'] && column.hasOwnProperty('subTitle') && column['subTitle'] && option[column['subTitle']] ? '18px' :
+                                              option['src'] ? '24px' : ''">
+                      {{option[column['field']]}}
+                    </div>
+                    <div *ngIf="column.hasOwnProperty('subTitle') && column['subTitle'] && option[column['subTitle']] !== ''"
+                         class="sub-field">
+                      {{option[column['subTitle']]}}
+                    </div>
+                  </div>
+                </ng-container>
+              </ng-container>
+            </mat-option>
+          </div>
+        </ng-container>
+      </mat-autocomplete>
+    </mat-chip-grid>
+
+    <div *ngIf="field.maskSuffix" class="suffix" matSuffix>
+      <svg width="18px" height="18px" stroke="var(--text)">
+        <use xlink:href="#search"></use>
+      </svg>
+    </div>
+
+    <ng-container *ngFor="let validation of field.validators" ngProjectAs="mat-error">
+      <mat-error *ngIf="isFocus && (inputControl?.hasError(validation.name) || form.controls[field.key].hasError(validation.name))">{{setError(validation, chipGrid)}}</mat-error>
+    </ng-container>
+
+  </mat-form-field>
+</div>
+
+<div style="display: none">
+  <div class="icon-button" #iconButton (click)="changeSearchBox(iconButton, $event)">
+    <svg *ngIf="showSearchIcon$ | async else removeIcon" fill="none" width="24" height="24" stroke="var(--text)">
+      <use xlink:href="#search"></use>
+    </svg>
+    <ng-template #removeIcon>
+      <svg class="remove-svg" fill="none" width="20" height="20">
+        <use xlink:href="#x-circle"></use>
+      </svg>
+    </ng-template>
+  </div>
+</div>

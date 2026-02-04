@@ -1,0 +1,6 @@
+<div class="custom-checkbox" [class]="field.gridCssClass" [formGroup]="form">
+  <input type="checkbox" id="{{field.key}}" checked="{{field.value}}" [formControlName]="field.key">
+  <label class="checkbox" for="{{field.key}}" [style.width]="field.width">
+    <span>{{field.label}}</span>
+  </label>
+</div>

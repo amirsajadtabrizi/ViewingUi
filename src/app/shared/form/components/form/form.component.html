@@ -1,0 +1,18 @@
+@if (form) {
+  <form>
+    @for (formSet of formArrayContent; track formSet) {
+      <ng-container>
+        <div [class]="{'formset': !!formSet.title}" class="d-flex-column {{formSet.cssClass}}">
+          @if(formSet.title) {
+            <div class="formset-title">{{formSet.title}}</div>
+          }
+          <div class="form {{formSet.cssClass}}" [style.gap]="formSet.hasOwnProperty('minWidth') ? '0' : formSet.cssClass?.includes('d-flex-column') ? '5px 20px' : '0 20px'">
+            <ng-container *ngFor="let field of formSet.fields;" appDynamicField [field]="field" [group]="form" [minWidth]="formSet.minWidth ?? '150px'">
+            </ng-container>
+          </div>
+        </div>
+      </ng-container>
+    }
+  </form>
+}
+

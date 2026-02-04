@@ -1,0 +1,15 @@
+<div class="main-container">
+  <div class="header">
+    <div class="title">User Management</div>
+    <div class="add-user">
+      <app-action-button [actions]="headerAction"></app-action-button>
+    </div>
+  </div>
+  <div class="filter">
+    <app-user-filter (filteredValueEmitter)="setFilter($event)"></app-user-filter>
+  </div>
+  <div class="body">
+    @let refresh = refreshGrid();
+    <app-user-grid [filter]="filter" [refreshGrid]="refresh"></app-user-grid>
+  </div>
+</div>

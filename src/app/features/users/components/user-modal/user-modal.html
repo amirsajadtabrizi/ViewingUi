@@ -1,0 +1,32 @@
+<div class="example-card" dir="ltr">
+  <div class="modal-header" appDraggable>
+    <div class="header">
+      <svg class="header-icon" viewBox="0 0 24 24">
+        <use [attr.href]="icon"></use>
+      </svg>
+      <span class="header-title">{{title}}</span>
+    </div>
+    <div class="close" (click)="closeDialog()">
+      <svg class="close-icon" viewBox="0 0 24 24">
+        <use xlink:href="#x"></use>
+      </svg>
+    </div>
+
+  </div>
+
+  <div class="modal-body">
+
+    @if (userFormElements && userFormElements.length) {
+      <app-form [formArrayContent]="userFormElements" (formCreated)="getForm($event)"></app-form>
+    }
+
+  </div>
+
+  <div class="modal-footer">
+    <app-action-button class="gap-8" [actions]="footerActions"></app-action-button>
+  </div>
+  @let load = loading();
+  @if (load) {
+    <app-spinner-overlay></app-spinner-overlay>
+  }
+</div>

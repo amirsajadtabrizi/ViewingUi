@@ -1,0 +1,44 @@
+<div class="custom-mat-input" [class]="field.gridCssClass">
+  @if (field.label) {
+    <label>{{field.label}}</label>
+  }
+  <mat-form-field [class]="field.maskPrefix ? 'input-prefix' : field.isPassword ? 'input-suffix' : ''"
+                  [formGroup]="form" appearance="outline">
+    <input appAutocompleteOff matInput
+           [id]="field.key"
+           #input
+           (keyup)="onlyNumber(input)"
+           (keydown)="noSpaceKey($event)"
+           (focus)="focus(input, field.key)"
+           [readonly]="field.readonly"
+           [placeholder]="field.placeHolder ? field.placeHolder : ''"
+           type="{{field.type}}"
+           formControlName="{{ field.key }}"
+           [class]="field.inputClass"
+           [min]="field.min"
+           [max]="field.max">
+    @if (field.maskPrefix) {
+      <span class="prefix" matPrefix>{{field.maskPrefix}}</span>
+    }
+    @if (field.isPassword) {
+      <div class="suffix" matSuffix>
+        @if (isShow) {
+          <svg class="show" (click)="changeType('password', input)">
+            <use xlink:href="#eye"></use>
+          </svg>
+        }
+        @if (!isShow) {
+          <svg (click)="changeType('text', input)">
+            <use xlink:href="#eye-slash"></use>
+          </svg>
+        }
+
+      </div>
+    }
+
+    <ng-container *ngFor="let validation of field.validators;" ngProjectAs="mat-error">
+      <mat-error *ngIf="form.get(field.key)?.hasError(validation.name)">{{validation.message}}</mat-error>
+    </ng-container>
+
+  </mat-form-field>
+</div>

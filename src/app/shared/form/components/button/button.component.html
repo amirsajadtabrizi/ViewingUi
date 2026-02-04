@@ -1,0 +1,15 @@
+<button [matTooltip]="field.button?.tooltip || ''"
+        [style.width]="field.width"
+        class="btn {{ field.cssClass }} h-35px"
+        [type]="field.type || 'button'"
+        [disabled]="(field.key=='submit' && !form.valid) || field.isDisabled"
+        (click)="buttonClick()">
+  {{ field.label}}
+  <svg *ngIf="field.button?.icon"
+       [class]="field.button?.class"
+       [style.stroke]="field.button?.color"
+       [style.width]="field.button?.size"
+       [style.height]="field.button?.size">
+    <use [attr.xlink:href]="field.button?.icon"></use>
+  </svg>
+</button>

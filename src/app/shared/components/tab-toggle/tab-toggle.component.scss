@@ -1,0 +1,64 @@
+.tabs {
+  display: inline-flex;
+  width: inherit;
+  position: relative;
+  padding: 0 5px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  gap: 5px;
+  * {
+    z-index: 2;
+  }
+}
+
+input[type="radio"] {
+  display: none;
+}
+
+.tab--toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  border-radius: 6px;
+  cursor: pointer;
+  //transition: color 0.15s ease-in;
+  color: var(--text);
+  margin: 0;
+  padding: 5px 0;
+  margin: 5px 0;
+
+  &:hover {
+    background-color: var(--hover);
+    //color: var(--white);
+  }
+}
+
+input[type="radio"] {
+  &:checked {
+    & + label {
+      color: var(--white);
+      z-index: 10;
+      background-color: var(--blueNew) !important;
+    }
+  }
+}
+
+.glider {
+  position: absolute;
+  display: inline-flex;
+  height: calc(100% - 10px);
+  background-color: var(--blueNew);
+  z-index: 1;
+  border-radius: 6px; // just a high number to create pill effect
+  transition: right 0.35s ease-out;
+  color: var(--white);
+  top: 5px;
+}
+
+.active {
+  color: var(--white) !important;
+  z-index: 10 !important;
+}

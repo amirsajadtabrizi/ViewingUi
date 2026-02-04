@@ -1,0 +1,43 @@
+<div [class]="field.gridCssClass">
+  @if (field.label) {
+    <label>{{field.label}}</label>
+  }
+  <mat-form-field [formGroup]="form" appearance="outline">
+    <input type="text"
+           matInput
+           [matAutocomplete]="auto"
+           [placeholder]="field.placeHolder ? field.placeHolder : ''"
+           [formControlName]="field.key"
+           [value]="searchText()"
+           (input)="onInput($event)">
+    <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn">
+      <cdk-virtual-scroll-viewport itemSize="32" [class.scroll-viewport]="options().length" (scrolledIndexChange)="onScroll($event)">
+        <mat-option *cdkVirtualFor="let item of options()" [value]="item">
+          {{ item[dropDownDescriptionField()] }}
+        </mat-option>
+      </cdk-virtual-scroll-viewport>
+
+      @if (loading()) {
+        <mat-option>loading...</mat-option>
+      }
+
+      @if (error()) {
+        <mat-option class="custom-option-error">
+          <div class="error-message">
+            <app-error-page class="w-100 h-100" (actionEmitter)="retry()"></app-error-page>
+          </div>
+        </mat-option>
+      }
+
+    </mat-autocomplete>
+
+    <ng-container ngProjectAs="mat-error">
+    @for (validation of field.validators; track validation) {
+      @if (form.controls[field.key].hasError(validation.name)) {
+        <mat-error>{{validation.message}}</mat-error>
+      }
+    }
+    </ng-container>
+
+  </mat-form-field>
+</div>

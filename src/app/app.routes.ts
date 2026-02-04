@@ -1,0 +1,64 @@
+import { Routes } from '@angular/router';
+import {authGuard} from '@core/gaurds';
+
+export const routes: Routes = [
+  // صفحه tracking باید اولین match خالی باشد و بدون guard
+  {
+    path: '',
+    loadComponent: () =>
+      import('@features/authentication/components/tracking-code/tracking-code')
+        .then(c => c.TrackingCode),
+    pathMatch: 'full'
+  },
+
+  // صفحات محافظت‌شده
+  {
+    path: '',
+    loadComponent: () =>
+      import('@features/main-page/components/main-page/main-page')
+        .then(c => c.MainPage),
+    canActivate: [authGuard],
+    children: [
+      { path: '', redirectTo: 'study', pathMatch: 'full' },
+      {
+        path: 'study',
+        loadComponent: () => import('@features/study/components/study/study')
+          .then(c => c.Study),
+      },
+      {
+        path: 'users',
+        loadComponent: () =>
+          import('@features/users/components/user-main/user-main')
+            .then(c => c.UserMain),
+      },
+      {
+        path: 'servers',
+        loadComponent: () =>
+          import('@features/reporting-server/components/reporting-server/reporting-server')
+            .then(c => c.ReportingServer),
+      },
+      {
+        path: 'imaging-service',
+        loadComponent: () =>
+          import('@features/imaging-service/components/imaging-service/imaging-service')
+            .then(c => c.ImagingService),
+      },
+      {
+        path: 'imaging-service-category',
+        loadComponent: () =>
+          import('@features/imaging-service-category/components/imaging-service-category/imaging-service-category')
+            .then(c => c.ImagingServiceCategory),
+      }
+    ]
+  },
+
+  // صفحه login جدا و بدون guard
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('@features/authentication/components/log-in/log-in')
+        .then(c => c.LogIn)
+  },
+
+  { path: '**', redirectTo: 'study' }
+];

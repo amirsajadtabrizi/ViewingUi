@@ -1,0 +1,28 @@
+<div class="custom-header-calendar">
+  <div>
+    <button mat-icon-button (click)="previousClicked('month')">
+      <svg stroke="#323E54">
+        <use xlink:href="#chevron-right"></use>
+      </svg>
+    </button>
+    <span (click)="showYear()" class="header-label month-label">{{monthLabel}}</span>
+    <button mat-icon-button (click)="nextClicked('month')">
+      <svg stroke="#323E54">
+        <use xlink:href="#chevron-left"></use>
+      </svg>
+    </button>
+  </div>
+  <div>
+    <button mat-icon-button (click)="previousClicked('year')">
+      <svg stroke="#323E54">
+        <use xlink:href="#chevron-right"></use>
+      </svg>
+    </button>
+    <span (click)="showMultiYear()" class="header-label year-label">{{yearLabel}}</span>
+    <button mat-icon-button (click)="nextClicked('year')">
+      <svg stroke="#323E54">
+        <use xlink:href="#chevron-left"></use>
+      </svg>
+    </button>
+  </div>
+</div>

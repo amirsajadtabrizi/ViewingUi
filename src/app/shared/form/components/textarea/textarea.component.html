@@ -1,0 +1,15 @@
+<div [class]="field.gridCssClass">
+  <label>{{field.label}}</label>
+  <mat-form-field class="demo-full-width" [formGroup]="form" appearance="outline">
+    <textarea matInput
+              [style.min-height]="field.height ? field.height : '21px'"
+              [readonly]="field.readonly"
+              [placeholder]="field.placeHolder ? field.placeHolder : ''"
+              type="{{field.type}}"
+              formControlName="{{ field.key }}">
+    </textarea>
+    <ng-container *ngFor="let validation of field.validators;" ngProjectAs="mat-error">
+      <mat-error *ngIf="form.get(field.key)?.hasError(validation.name)">{{validation.message}}</mat-error>
+    </ng-container>
+  </mat-form-field>
+</div>

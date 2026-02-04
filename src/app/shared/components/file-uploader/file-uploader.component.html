@@ -1,0 +1,124 @@
+@if (!disableActions) {
+  <div class="upload-box">
+    <div class="upload">
+      <div class="title">Add Template</div>
+      @if (!updateMode) {
+        <div class="drop-container"
+             [class.disable-attachment]="disableActions"
+             [matTooltip]="disableUpload || myFiles.length >= max ? 'It is not possible to upload more than ' + max + ' files' : ''"
+             matTooltipPositionAtOrigin="true"
+             matTooltipClass="form-attachment-tooltip"
+             ngFileDrop
+             [options]="options"
+             (uploadOutput)="onUploadOutput($event)"
+             [uploadInput]="uploadInput">
+
+          <label class="upload-button">
+            <input type="file"
+                   ngFileSelect
+                   [options]="options"
+                   (uploadOutput)="onUploadOutput($event)"
+                   [uploadInput]="uploadInput" multiple>
+          </label>
+
+          <svg><use href="#document-upload"></use></svg>
+
+          @if (!selectedFile) {
+            <div>upload template</div>
+          }
+          @if (selectedFile && selectedFile.file) {
+            <div class="file-name">{{selectedFile.file.name}}</div>
+          }
+
+
+        </div>
+      }
+
+      <div class="footer">
+        <app-action-button class="w-100" [actions]="footerActions"></app-action-button>
+      </div>
+    </div>
+    <div class="attachment">
+      <div class="title">Template attachment</div>
+      @if (errorRequest) {
+        <div class="error-request">
+
+          <div class="title">The requested request encountered an error.</div>
+
+          <app-action-button [actions]="reloadRequestAction"></app-action-button>
+
+        </div>
+      } @else {
+        @if (myFiles && myFiles.length > 0) {
+          <div class="files">
+            @for (f of myFiles; track f; let i = $index) {
+              <div class="upload-item" [class.bg-selected]="updateMode && f.hasOwnProperty('updating') && f['updating']">
+                @if ((downloading() && f.hasOwnProperty('downloading') && f['downloading']) ||
+                (deleting() && f.hasOwnProperty('deleting') && f['deleting'])) {
+                  <div class="spinner">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="#9575CD" xmlns="http://www.w3.org/2000/svg"><path d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity=".25"/><path d="M10.14,1.16a11,11,0,0,0-9,8.92A1.59,1.59,0,0,0,2.46,12,1.52,1.52,0,0,0,4.11,10.7a8,8,0,0,1,6.66-6.61A1.42,1.42,0,0,0,12,2.69h0A1.57,1.57,0,0,0,10.14,1.16Z"><animateTransform attributeName="transform" type="rotate" dur="0.75s" values="0 12 12;360 12 12" repeatCount="indefinite"/></path></svg>
+                  </div>
+                }
+                <div class="file">
+                  @if (f['fileDataId'] && f.file) {
+                    <a href="javascript:void(0)" (click)="downloadFile(f['fileDataId'], f.file.name, $event)">{{ f.file.name }}</a>
+                  }
+                  @if (!f['fileDataId'] && f.file) {
+                    <a href="javascript:void(0)" (click)="downloadFile(f.file.id, f.file.name, $event)">{{ f.file.name }}</a>
+                  }
+                </div>
+                <!--@if (!disableActions && f.file) {
+                  <div (click)="changeMode(true, f)" class="icon">
+                    <svg stroke="var(&#45;&#45;icon)"><use xlink:href="#edit"></use></svg>
+                  </div>
+                }-->
+                @if (!disableActions && f.file) {
+                  <div (click)="removeFile(f)" class="icon">
+                    <svg stroke="var(--red-1)"><use xlink:href="#trash"></use></svg>
+                  </div>
+                }
+
+              </div>
+            }
+          </div>
+        } @else {
+          <div class="empty">No file found.</div>
+        }
+      }
+
+    </div>
+  </div>
+} @else {
+  @if (myFiles && myFiles.length > 0) {
+    @for (f of myFiles; track f; let i = $index) {
+      <mat-expansion-panel (opened)="setStep(0)"
+                           (closed)="setStep(1)"
+                           [disabled]="!f['description'] || f['description'] == ''"
+                           [hideToggle]="!f['description'] || f['description'] == ''"
+                           class="view-file">
+        @if (downloading() && f.hasOwnProperty('downloading') && f['downloading'] && step() == 0) {
+          <div class="spinner">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="#9575CD" xmlns="http://www.w3.org/2000/svg"><path d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity=".25"/><path d="M10.14,1.16a11,11,0,0,0-9,8.92A1.59,1.59,0,0,0,2.46,12,1.52,1.52,0,0,0,4.11,10.7a8,8,0,0,1,6.66-6.61A1.42,1.42,0,0,0,12,2.69h0A1.57,1.57,0,0,0,10.14,1.16Z"><animateTransform attributeName="transform" type="rotate" dur="0.75s" values="0 12 12;360 12 12" repeatCount="indefinite"/></path></svg>
+          </div>
+        }
+
+        <mat-expansion-panel-header>
+          @if (downloading() && f.hasOwnProperty('downloading') && f['downloading'] && step() == 1) {
+            <div class="spinner">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="#9575CD" xmlns="http://www.w3.org/2000/svg"><path d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity=".25"/><path d="M10.14,1.16a11,11,0,0,0-9,8.92A1.59,1.59,0,0,0,2.46,12,1.52,1.52,0,0,0,4.11,10.7a8,8,0,0,1,6.66-6.61A1.42,1.42,0,0,0,12,2.69h0A1.57,1.57,0,0,0,10.14,1.16Z"><animateTransform attributeName="transform" type="rotate" dur="0.75s" values="0 12 12;360 12 12" repeatCount="indefinite"/></path></svg>
+            </div>
+          }
+          @if (f['fileDataId'] && f.file) {
+            <mat-panel-title>
+              <a href="javascript:void(0)" (click)="downloadFile(f['fileDataId'], f.file.name, $event)">{{ f.file.name }}</a>
+            </mat-panel-title>
+          }
+
+        </mat-expansion-panel-header>
+        <div class="description">{{f['description']}}</div>
+      </mat-expansion-panel>
+    }
+  } @else {
+    <div class="empty p-xb">No file found.</div>
+  }
+}

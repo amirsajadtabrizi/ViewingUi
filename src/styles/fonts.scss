@@ -1,0 +1,93 @@
+@font-face {
+  font-family: roboto;
+  font-style: normal;
+  font-weight: 100;
+  src: url('../fonts/roboto/Roboto-Thin.ttf');
+}
+
+@font-face {
+  font-family: roboto;
+  font-style: normal;
+  font-weight: 300;
+  src: url('../fonts/roboto/Roboto-Light.ttf');
+}
+
+@font-face {
+  font-family: roboto;
+  font-style: normal;
+  font-weight: normal;
+  src: url('../fonts/roboto/Roboto-Medium.ttf');
+}
+
+@font-face {
+  font-family: roboto;
+  font-style: normal;
+  font-weight: 500;
+  src: url('../fonts/roboto/Roboto-Medium.ttf');
+}
+
+@font-face {
+  font-family: roboto;
+  font-style: normal;
+  font-weight: bold;
+  src: url('../fonts/roboto/Roboto-Bold.ttf');
+}
+
+
+//fa
+@font-face {
+  font-family: iransans;
+  font-style: normal;
+  font-weight: 100;
+  src: url('../fonts/iran-sans/IRANSans(FaNum)_UltraLight.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: iransans;
+  font-style: normal;
+  font-weight: 300;
+  src: url('../fonts/iran-sans/IRANSans(FaNum)_Light.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: iransans;
+  font-style: normal;
+  font-weight: normal;
+  src: url('../fonts/iran-sans/IRANSans(FaNum).ttf') format('truetype');
+}
+
+@font-face {
+  font-family: iransans;
+  font-style: normal;
+  font-weight: 500;
+  src: url('../fonts/iran-sans/IRANSans(FaNum)_Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: iransans;
+  font-style: normal;
+  font-weight: bold;
+  src: url('../fonts/iran-sans/IRANSans(FaNum)_Bold.ttf') format('truetype');
+}
+
+
+
+.ss02 {
+  -moz-font-feature-settings: "ss02";
+  -webkit-font-feature-settings: "ss02";
+  font-feature-settings: "ss02";
+}
+
+
+.ss03 {
+  -moz-font-feature-settings: "ss03";
+  -webkit-font-feature-settings: "ss03";
+  font-feature-settings: "ss03";
+}
+
+
+.ss04 {
+  -moz-font-feature-settings: "ss04";
+  -webkit-font-feature-settings: "ss04";
+  font-feature-settings: "ss04";
+}

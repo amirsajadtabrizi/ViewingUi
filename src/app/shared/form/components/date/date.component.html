@@ -1,0 +1,49 @@
+<div [class]="field.gridCssClass !== 'd-none' ? field.gridCssClass : 'd-flex-column'">
+  <label *ngIf="field.label">{{field.label}}</label>
+  <mat-form-field appearance="outline" [formGroup]="form">
+    <input  matInput
+            [placeholder]="field.placeHolder ? field.placeHolder : ''"
+            [readonly]="field.readonly"
+            formControlName="{{ field.key }}"
+            (click)="datePicker.open()"
+            [matDatepicker]="datePicker"
+            [max]="setMaxAndMin(field.max) | async"
+            [value]="field.value"
+            [min]="setMaxAndMin(field.min) | async">
+    <!--[class.remove]="form.controls[field.key].value"-->
+    <mat-datepicker-toggle matSuffix class="custom-icon-date-picker" (click)="resetDatePicker($event, datePicker)"></mat-datepicker-toggle>
+    <mat-datepicker #datePicker disabled="false"
+                    [startView]="field.dateStartView ? field.dateStartView : 'month'"
+                    (opened)="appendSideBar()"
+                    [calendarHeaderComponent]="customCalendarHeader"
+                    (yearSelected)="setDate()"
+                    (monthSelected)="setDate()"
+                    (viewChanged)="setDay($event)"
+    >
+      <mat-datepicker-actions>
+        <button *ngIf="!field.hasOwnProperty('dateStartView') || field.dateStartView == 'month'" (click)="setValueActionButton('today')">امروز</button>
+        <button *ngIf="field.hasOwnProperty('dateStartView') && calendar?.currentView == 'year'" (click)="setValueActionButton('month')">ماه جاری</button>
+        <button *ngIf="field.hasOwnProperty('dateStartView') && calendar?.currentView == 'multi-year'" (click)="setValueActionButton('year')">سال جاری</button>
+      </mat-datepicker-actions>
+    </mat-datepicker>
+    <ng-container *ngFor="let validation of field.validators;" ngProjectAs="mat-error">
+      <mat-error *ngIf="form.get(field.key)?.hasError(validation.name)">{{validation.message}}</mat-error>
+    </ng-container>
+  </mat-form-field>
+</div>
+
+<!-- Workaround for adding the buttons -->
+<div style="display: none">
+  <div class="datepicker-sidebar" #datepickerSideBar>
+    <div class="date-name">{{dayOfWeek}}</div>
+    <div class="date-month date-flex">
+      <div class="day">{{date}}</div>
+      <div>{{monthName}}</div>
+    </div>
+    <div class="date-year date-flex">
+      <div class="year">{{year}}</div>
+      <div>هجری شمسی</div>
+    </div>
+  </div>
+</div>
+

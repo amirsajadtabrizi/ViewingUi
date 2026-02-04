@@ -1,0 +1,26 @@
+<div class="example-card" dir="ltr">
+  <div class="modal-header" appDraggable>
+    <div class="header">
+      <svg class="icon" [class]="classIcon" viewBox="0 0 24 24">
+        <use [attr.href]="icon"></use>
+      </svg>
+      <span class="header-title">{{title}}</span>
+    </div>
+    <div class="close" (click)="closeDialog()">
+      <svg class="close-icon" viewBox="0 0 24 24">
+        <use xlink:href="#x"></use>
+      </svg>
+    </div>
+
+  </div>
+
+  <div class="modal-body">
+
+    <app-form [formArrayContent]="imagingServiceFormElements" (formCreated)="getForm($event)"></app-form>
+
+  </div>
+
+  <div class="modal-footer">
+    <app-action-button class="gap-8" [actions]="footerActions"></app-action-button>
+  </div>
+</div>

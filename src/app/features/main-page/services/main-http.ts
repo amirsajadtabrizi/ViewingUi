@@ -1,0 +1,19 @@
+import { Injectable } from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+
+import {RouteTags} from '@core/enums';
+import {IChangePassword} from '@mainPage/models/change-password';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class MainHttp {
+  preUrl = `${RouteTags.Auth}`;
+
+  constructor(private httpClient: HttpClient) { }
+
+  changePassword(password: IChangePassword) {
+    return this.httpClient.post(`${this.preUrl}changePassword`, password)
+  }
+
+}

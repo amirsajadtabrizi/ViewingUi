@@ -1,0 +1,38 @@
+.filter-main {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  position: relative;
+
+  .filter-body {
+    flex: 1 1 auto;
+    width: 100%;
+
+    &.open .filter-body-inner {
+      height: 100%;
+      padding-bottom: 1px;
+    }
+
+    .filter-body-inner {
+      height: 60px;
+      overflow: hidden;
+      //transition: height 0.2s cubic-bezier(0.000, 0.795, 0.000, 1.000);
+    }
+  }
+
+  .filter-toggle {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: flex-end;
+    height: 18px;
+    width: 80px;
+    min-width: 80px;
+    cursor: pointer;
+
+    svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+}

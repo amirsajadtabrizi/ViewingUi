@@ -1,0 +1,26 @@
+.prefix {
+  color: #B2B5BE !important;
+}
+
+.suffix {
+  cursor: pointer;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    stroke: #B2B5BE;
+  }
+
+  .show {
+    stroke: var(--blue);
+  }
+
+  &:hover {
+    svg {
+      stroke: var(--icon);
+    }
+    .show {
+      stroke: var(--blue);
+    }
+  }
+}

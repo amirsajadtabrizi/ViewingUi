@@ -1,0 +1,112 @@
+<div class="main-container" dir="ltr">
+
+  <div class="modal-header" appDraggable>
+    <div class="header">
+      <svg class="header-icon" viewBox="0 0 24 24">
+        <use xlink:href="#microphone"></use>
+      </svg>
+      <span class="header-title">Record Voice {{data.name}}</span>
+    </div>
+    <div class="close" (click)="closeDialog()">
+      <svg class="close-icon" viewBox="0 0 24 24">
+        <use xlink:href="#x"></use>
+      </svg>
+    </div>
+  </div>
+
+  <div class="modal-body">
+
+    @if (data.isRecord) {
+      <app-voice-capture [uploaded]="uploaded()"
+                         (voiceFileEmit)="uploadFile($event)"></app-voice-capture>
+
+      <mat-divider></mat-divider>
+    }
+
+    @if (voices().length > 0) {
+      <div class="voices-list">
+        <div class="title">Uploaded Voices</div>
+
+        @for (voice of voices(); track voice.dto.id; let i = $index) {
+          <div class="voice-item">
+            <div class="info">
+              <div class="file-name">
+                <span>File {{ voices().length - i }}</span>
+                <small matTooltipPosition="after"
+                       matTooltip="upload time">
+                  {{ DateTime.gregorianToPersian(voice.dto.entryDate, 'jYYYY/jMM/jDD HH:mm') }}
+                </small>
+              </div>
+
+              <div class="actions">
+                <div class="action download"
+                     (click)="voice.download()"
+                     matTooltipPosition="above"
+                     matTooltip="download file">
+                  <svg>
+                    <use xlink:href="#download"></use>
+                  </svg>
+                </div>
+                <div class="action delete"
+                     (click)="voice.delete()"
+                     matTooltipPosition="above"
+                     matTooltip="delete file">
+                  <svg>
+                    <use xlink:href="#trash"></use>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="player mat-elevation-z2">
+              <div class="slider">
+                <mat-slider
+                  class="time-slider"
+                  [min]="0"
+                  [max]="voice.duration()"
+                  [step]="voice.duration() > 0 ? voice.duration() / 500 : 0.1"
+                  [discrete]="false">
+                  <input
+                    matSliderThumb
+                    [value]="voice.currentTime()"
+                    (input)="voice.previewSeek($event)"
+                    (change)="voice.commitSeek($event)"
+                  />
+                </mat-slider>
+
+                <!-- Play / Pause -->
+                <svg class="play-pause" (click)="voice.togglePlay()">
+                  <use [attr.xlink:href]="voice.playing() ? '#pause-circle' : '#play-circle'"></use>
+                </svg>
+              </div>
+
+              <!-- Time Label -->
+              <span class="time-label">
+                {{ format(voice.currentTime()) }} / {{ format(voice.duration()) }}
+              </span>
+
+              <!-- Audio Player -->
+              <audio
+                #player
+                id="audio-{{voice.dto.id}}"
+                [src]="voice.audioUrl()"
+                (loadedmetadata)="voice.onLoadedMetadata(player)"
+                (timeupdate)="voice.onTimeUpdate(player)"
+                (ended)="voice.onEnded()">
+              </audio>
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <app-empty-page class="w-100 h-100 pb-14px"></app-empty-page>
+    }
+
+    @if (loading()) {
+      <app-spinner-overlay></app-spinner-overlay>
+    }
+
+
+  </div>
+
+</div>

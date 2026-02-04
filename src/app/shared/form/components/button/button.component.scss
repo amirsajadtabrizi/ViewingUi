@@ -1,0 +1,13 @@
+:host {
+  height: 55px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.h-35px {
+  height: 35px;
+}
+
+button:disabled {
+  opacity: .5;
+}

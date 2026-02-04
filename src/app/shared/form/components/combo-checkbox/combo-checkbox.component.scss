@@ -1,0 +1,25 @@
+.mb-8px {
+  margin-bottom: 8px;
+}
+
+.additional-selection-main {
+  position:absolute;
+  z-index: 1000;
+  display: flex
+}
+
+.additional-selection {
+  display: block; /* Ensure the child behaves like a block-level element */
+  overflow: hidden; /* Prevent overflow within the child */
+  white-space: nowrap; /* Keep text on a single line */
+  text-overflow: ellipsis; /* Add ellipsis to overflowing text */
+}
+
+.empty-value {
+  text-align: center;
+  padding: 8px 0
+}
+
+.placeholder-color {
+  color: rgba(0, 0, 0, .6);
+}

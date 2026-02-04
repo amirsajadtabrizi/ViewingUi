@@ -1,0 +1,7 @@
+<div class="normal-tabs" [style.justify-content]="position" [class]="tabClass">
+  <ng-container *ngFor="let tab of tabs">
+    <div [class.active]="tab['isActive']" (click)="setIsActiveTab(tab)">{{tab.label}}</div>
+  </ng-container>
+</div>
+
+<ng-template #view></ng-template>

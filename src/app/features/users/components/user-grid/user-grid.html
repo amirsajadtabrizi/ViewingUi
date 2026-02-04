@@ -1,0 +1,27 @@
+<div class="main-screener-grid">
+  <ag-grid-angular
+    style="width: 100%; height: 100%"
+    class="ag-theme-balham screener-grid"
+    [tooltipShowDelay]="0"
+    [getRowClass]="getRowClass.bind(this)"
+    [columnDefs]="columnDefs"
+    [gridOptions]="gridOptions"
+    [defaultColDef]="setDefaultColumnDef()"
+    [rowData]="rowData"
+    [rowModelType]="RowModelType.ServerSide"
+    (gridReady)="onGridReady($event)">
+  </ag-grid-angular>
+  @if (!isRetrying) {
+    <div class="fail-callback">
+      <app-error-page (actionEmitter)="retryFetchData()"></app-error-page>
+    </div>
+  }
+
+
+  @let load = loading();
+  @if (load) {
+    <app-spinner-overlay></app-spinner-overlay>
+  }
+
+</div>
+<!--(bodyScroll)="onBodyScroll($event)"-->

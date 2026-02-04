@@ -1,0 +1,13 @@
+<div class="main-container">
+  <div class="header">
+    <div class="title">Imaging Services</div>
+    <div class="add-user">
+      <app-action-button [actions]="headerAction"></app-action-button>
+    </div>
+  </div>
+  <div class="body">
+    @let refresh = refreshGrid();
+    <app-imaging-service-grid [refreshGrid]="refresh"></app-imaging-service-grid>
+  </div>
+</div>
+

@@ -1,0 +1,39 @@
+.menu-tree {
+  list-style: none;
+  padding-left: 0;
+
+  li {
+    margin: 0 16px;
+
+    &.active > .menu-item {
+      font-weight: bold;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 10px;
+      border-radius: 6px;
+      transition: background 0.3s;
+
+      &:hover {
+        background: var(--hover);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .arrow {
+        margin-right: auto;
+      }
+    }
+  }
+
+  ul {
+    margin-left: 1rem;
+  }
+}

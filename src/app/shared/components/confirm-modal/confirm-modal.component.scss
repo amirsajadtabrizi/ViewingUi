@@ -1,0 +1,87 @@
+.confirm-modal {
+  //width: 100%;
+  padding: 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .confirm-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .header {
+      flex: 1 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      .icon {
+        width: 20px;
+        height: 20px;
+      }
+
+      .title {
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 24.18px;
+        text-align: right;
+        color: #000;
+      }
+    }
+
+    .close {
+      height: 24px;
+      cursor: pointer;
+
+      .close-icon {
+        width: 24px;
+        height: 24px;
+        stroke: var(--text);
+      }
+
+      &:hover {
+        .close-icon {
+          //stroke-width: 2;
+          background-color: var(--hover);
+          border-radius: 6px;
+        }
+      }
+    }
+  }
+
+  .confirm-modal-body {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 22.45px;
+    color: var(--text);
+  }
+
+  .confirm-modal-footer {
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+
+    .btn-lg {
+      display: flex;
+      align-items: center;
+      border-radius: 6px;
+      padding: 8px 16px;
+      position: relative;
+      font-size: 12px;
+    }
+
+    .spinner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+  }
+
+}
+
+.context {
+  font-size: 15px;
+  font-weight: 500;
+}

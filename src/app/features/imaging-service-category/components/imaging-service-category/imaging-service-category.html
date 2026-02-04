@@ -1,0 +1,12 @@
+<div class="main-container">
+  <div class="header">
+    <div class="title">Imaging Service Category</div>
+    <div>
+      <app-action-button [actions]="headerAction"></app-action-button>
+    </div>
+  </div>
+  <div class="body">
+    @let refresh = this.refreshGrid();
+    <app-imaging-service-category-grid [refreshGrid]="refresh"></app-imaging-service-category-grid>
+  </div>
+</div>

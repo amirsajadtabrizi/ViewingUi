@@ -1,0 +1,20 @@
+.fundamental-model-type {
+  .example-radio-group {
+    display: flex;
+    align-items: center;
+    height: 35px !important;
+    gap: 20px;
+    /*mat-radio-button:not(:last-child) {
+      padding-left: 20px;
+    }*/
+  }
+}
+
+.screener {
+  .example-radio-group {
+    display: flex;
+    align-items: center;
+    height: 32px !important;
+    gap: 12px;
+  }
+}

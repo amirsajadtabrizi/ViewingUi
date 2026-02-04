@@ -1,0 +1,28 @@
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
+.normal-tabs {
+  display: flex;
+  gap: 8px;
+
+  div {
+    padding: 2px 15px;
+    border-radius: 6px;
+    line-height: 22px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 400;
+
+    &:hover {
+      background-color: var(--hover);
+    }
+
+    &.active {
+      background-color: var(--blueNew);
+      color: var(--white);
+    }
+  }
+
+}

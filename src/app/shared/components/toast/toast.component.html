@@ -1,0 +1,33 @@
+<div id="custom-snack-bar-container"
+     class="main-snackbar"
+     [style.min-height.px]="data.hasOwnProperty('title') && data.title ? '80' : '56'"
+     (mouseenter)="hover(progressBar, 'enter')"
+     (mouseleave)="hover(progressBar, 'leave')">
+  <div class="progress-bar" #progressBar [style.background-color]="setColor(data.type)"></div>
+  <div class="custom-snack-bar-row">
+		<div class="toast-icon">
+      <svg fill="none">
+        <use [attr.href]="setIcon(data.type)"></use>
+      </svg>
+    </div>
+    <div class="toast-main">
+      <div class="toast-header" [class.align-items-center]="!data.title">
+        <span class="toast-title" *ngIf="data.hasOwnProperty('title') && data.title; else showMwssage">{{data.title}}</span>
+        <ng-template #showMwssage>
+          <span class="toast-message">{{data.message}}</span>
+        </ng-template>
+        <div class="close" (click)="closeToast()">
+          <svg>
+            <use xlink:href="#x"></use>
+          </svg>
+        </div>
+      </div>
+      <span *ngIf="data.hasOwnProperty('title') && data.title" class="toast-message">
+        {{data.message}}
+      </span>
+
+    </div>
+
+  </div>
+</div>
+

@@ -1,0 +1,60 @@
+<ng-container *ngFor="let action of actions$ | async">
+
+  <div [class]="action.displayClass">
+      <!------------------------------------------------------------------------>
+      <!------------------------------- GRID-BUTTON ----------------------------->
+      <!------------------------------------------------------------------------>
+    <!--(mouseenter)="addClass(button, action.cssClass, action.defaultClass ? action.defaultClass : 'text-icon', tooltip, action.isDisabled)"
+    (mouseleave)="addClass(button, action.defaultClass ? action.defaultClass : 'text-icon', action.cssClass, tooltip, action.isDisabled)"-->
+      <button *ngIf="action?.isGridButton"
+              type="button"
+              #button
+              class="btn btn-sm"
+              [class]="action.btnClass"
+              (click)="click($event, action)"
+              [disabled]="action?.isDisabled"
+              [matTooltip]="action.tooltip ? action.tooltip : ''"
+              [matTooltipPosition]="action.tooltipPosition ? action.tooltipPosition : 'above'">
+        <svg *ngIf="action?.icon" [class]="action.defaultClass ? action.defaultClass : action.cssClass" [style.width]="action?.iconWidth" [style.height]="action?.iconWidth" viewBox="0 0 24 24">
+          <use [attr.href]="action?.icon"></use>
+        </svg>
+      </button>
+    <!------------------------------------------------------------------------>
+    <!------------------------------- HEADER-BUTTON ----------------------------->
+    <!------------------------------------------------------------------------>
+    <button *ngIf="!action?.isGridButton" type="button"
+            class="btn btn-lg"
+            [class]="action?.cssClass"
+            (click)="click($event, action)"
+            #tooltip2="matTooltip"
+            [matTooltip]="getTooltip(action)"
+            [matTooltipPosition]="action.tooltipPosition ? action.tooltipPosition : 'above'"
+            [disabled]="action?.isDisabled$ | async">
+      <svg *ngIf="action.hasOwnProperty('icon') && action?.icon"
+           [style.width]="action.iconWidth ? action.iconWidth : '16px'"
+           [style.height]="action.iconWidth ? action.iconWidth : '16px'" viewBox="0 0 24 24">
+        <use [attr.href]="action?.icon"></use>
+      </svg>
+      <span *ngIf="action?.label" [class.mr-4px]="action?.icon">{{action?.label}}</span>
+      <span *ngIf="action?.badge$ | async as badge" class="badge-button">{{badge}}</span>
+    </button>
+      <!------------------------------------------------------------------------>
+      <!-------------------------------- LINK ---------------------------------->
+      <!------------------------------------------------------------------------>
+      <a *ngIf="action?.link && !action?.isHidden && !action?.isJustText" [class]="action?.cssClass"
+         (click)="click($event, action)" container="body"
+         [target]="action?.target || '_self'">
+        <span class="ml-1">{{action?.label}}</span>
+        <!--<span *ngIf="!action?.icon && !action?.label">{{buttonInfo.buttonTitle}}</span>-->
+        <svg *ngIf="action?.icon" [style.width]="action?.iconWidth" viewBox="0 0 24 24">
+          <use [attr.href]="action?.icon"></use>
+        </svg>
+      </a>
+      <!------------------------------------------------------------------------>
+      <!-------------------------------- Text ---------------------------------->
+      <!------------------------------------------------------------------------>
+      <div *ngIf="action?.isJustText" [class]="action?.cssClass">
+        <span class="ml-1">{{action?.label}}</span>
+      </div>
+  </div>
+</ng-container>

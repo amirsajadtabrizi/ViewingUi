@@ -1,0 +1,239 @@
+:host {
+  width: 100%;
+
+  .upload-box {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    .title {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--black);
+    }
+
+    .upload {
+      width: 100%;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      .drop-container {
+        flex: 1 1 auto;
+        min-height: 92px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 1px dashed var(--border);
+        border-radius: 6px;
+        color: var(--blueNew);
+        cursor: pointer;
+        gap: 4px;
+        position: relative;
+
+        &:hover {
+          background-color: var(--hover);
+        }
+
+        .upload-button {
+          margin: 0;
+          position: absolute;
+          width: 100%;
+          height: 92px;
+          top: 0;
+          right: 0;
+          cursor: pointer;
+
+          input {
+            display: none
+          }
+        }
+
+        svg {
+          stroke: var(--blueNew);
+          width: 16px;
+          height: 16px;
+        }
+
+        .file-name {
+          max-width: 300px;
+          text-align: center;
+        }
+
+        &.disable-attachment {
+          background-color: var(--disabledBg);
+          color: var(--disabledText);
+
+          svg {
+            stroke: var(--disabledText);
+          }
+        }
+      }
+    }
+
+    .attachment {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 80px;
+
+      .empty {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--hover);
+        border-radius: 6px;
+        min-height: 80px;
+      }
+
+      .files {
+        width: 100%;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+
+        .bg-selected {
+          background-color: var(--selected);
+        }
+
+        .upload-item {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          border-radius: 6px;
+          border: 1px solid var(--border);
+          padding: 7px 8px;
+          position: relative;
+
+          .file {
+            max-width: 293px;
+
+            a {
+              text-decoration: none;
+              color: var(--blueNew);
+            }
+          }
+
+          .icon {
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            cursor: pointer;
+
+            svg {
+              width: 14px;
+              height: 14px;
+            }
+
+            &:hover {
+              background-color: var(--hover);
+            }
+
+          }
+
+          &.remove {
+            background-color: rgba(242, 54, 69, .15) !important;
+            border-color: var(--red-1);
+
+            .icon {
+              svg {
+                stroke: var(--red-1);
+              }
+
+              &:hover {
+                background-color: transparent;
+
+                svg {
+                  stroke: var(--red-1-active);
+                }
+              }
+            }
+
+            a {
+              color: var(--red-1) !important;
+
+              &:hover {
+                color: var(--red-1-hover) !important;
+              }
+            }
+          }
+
+        }
+      }
+
+      .error-request {
+        height: 100%;
+        display: flex;
+        padding: 20px;
+        flex-direction: column;
+        gap: 24px;
+        color: var(--text);
+        background-color: #F2364526;
+        border-radius: 6px;
+        align-items: center;
+        justify-content: center;
+
+        .title {
+          font-size: 13px;
+          font-weight: 700;
+          color: var(--red-1);
+        }
+
+      }
+    }
+  }
+
+  .view-file {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    position: relative;
+
+    a {
+      text-decoration: none;
+      color: var(--blueNew);
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    &:not(:last-child) {
+      margin-bottom: 4px;
+    }
+
+    .description {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: justify;
+      text-align: justify;
+    }
+  }
+
+  .spinner {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: rgb(149 117 205 / 15%);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .p-xb {
+    padding: 0 8px 16px;
+  }
+}
+

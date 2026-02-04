@@ -1,0 +1,90 @@
+<div class="custom-mat-input" [class]="field.gridCssClass" #main>
+  @if (field.label) {
+    <label>{{field.label}}</label>
+  }
+  @if (form && field) {
+    <mat-form-field class="input-form-field"
+                    style="position: relative"
+                    [id]="field.key"
+                    [matMenuTriggerFor]="menu"
+                    (menuOpened)="openMenu()"
+                    [formGroup]="form"
+                    appearance="outline">
+      <input matInput
+             readonly
+             [placeholder]="field.placeHolder && (!form.controls[field.key].value || (form.controls[field.key].value && form.controls[field.key].value.length == 0)) ? field.placeHolder : ''"
+             type="text"
+             [formControl]="mainFormControl"
+             [class]="field.inputClass">
+        @if (form.controls[field.key].value && form.controls[field.key].value.length > 0 && !form.controls[field.key].value.includes(this.field.toggleValue) && selectedLabels && selectedLabels.length > 0) {
+            <div class="additional-selection-main">
+              <span class="additional-selection"
+                    [style.max-width.px]="setMaxWidth(main)">{{setFirstSelectedItem(selectedLabels[0]) || ''}}</span>
+                @if ((selectedLabels.length || 0) > 1) {
+                    <span>
+                        (+{{(selectedLabels.length || 0) - 1}} {{field.label && field.label.toString().split('').length <= 10 ? field.label : 'مورد'}} {{'دیگر'}})
+                    </span>
+                }
+            </div>
+            <!--<div style="position: absolute; top: 0; left: 0; width: 194px; height: 34px; background: #0bb4ff"></div>-->
+        }
+    </mat-form-field>
+    <mat-menu #menu="matMenu" class="toggle-checkbox">
+      <div class="main-dropdown"
+           [style.width.px]="main.offsetWidth-24"
+           [style.max-width.px]="main.offsetWidth-24"
+           (click)="$event.stopPropagation();">
+        <div class="toggle">
+          @if (field.maskPrefix) {
+            <span class="prefix">{{field.maskPrefix}}</span>
+          }
+          <label class="switch">
+            <input type="checkbox"
+                   [value]="field.value"
+                   [formControl]="toggleFormControl">
+            <span class="slider round"></span>
+          </label>
+          @if (field.maskSuffix) {
+            <span class="suffix">{{field.maskSuffix}}</span>
+          }
+        </div>
+        <mat-divider></mat-divider>
+        <form [formGroup]="checkboxForm">
+          <div class="main-checkbox">
+            <div class="custom-checkbox parent-checkbox">
+              <input type="checkbox"
+                     id="selectAll"
+                     formControlName="0"
+                     [class.disabled]="checkboxForm.controls['0'].disabled"
+                     [checked]="task()?.completed"
+                     [indeterminate]="partiallyComplete() && !checkboxForm.controls['0'].disabled"
+                     (change)="update(getChecked($event))">
+              <label class="checkbox" for="selectAll" [style.width]="field.width" [class.indeterminate]="partiallyComplete() && !checkboxForm.controls['0'].disabled">
+                <span>{{task()?.label}}</span>
+              </label>
+            </div>
+            <div class="list-checkbox">
+              @for (subtask of task()?.subtasks; track subtask.id) {
+                <div class="custom-checkbox item-checkbox">
+                  <input [formControlName]="subtask.id"
+                         [class.disabled]="checkboxForm.controls[subtask.id].disabled"
+                         type="checkbox"
+                         [id]="subtask.value"
+                         [checked]="subtask.completed"
+                         (change)="update(getChecked($event), subtask.id)">
+                  <label class="checkbox" for="{{subtask.value}}" [style.width]="field.width" style="display: flex; padding-bottom: 0; height: fit-content">
+                    <div style="display: flex; flex-direction: column; justify-content: center;">
+                      <span>{{subtask.label}}</span>
+                    </div>
+                  </label>
+                </div>
+              }
+            </div>
+          </div>
+        </form>
+        <mat-divider></mat-divider>
+        <app-action-button [actions]="footerActions"></app-action-button>
+      </div>
+    </mat-menu>
+  }
+</div>

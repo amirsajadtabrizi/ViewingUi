@@ -1,0 +1,107 @@
+@if (form) {
+<div [class]="field.gridCssClass"
+     #customSelect
+     class="custom-select">
+  @if(field.label) {
+    <label>{{field.label}}</label>
+  }
+
+  <mat-form-field appearance="outline">
+    @if ((appliedSelectedItemList.length || 0) > 0) {
+      <div class="additional-selection-main">
+      <span class="additional-selection"
+            [style.max-width.px]="setMaxWidth(customSelect)">{{setFirstSelectedItem(appliedSelectedItemList[0]) || ''}}</span>
+        @if ((appliedSelectedItemList.length || 0) > 1) {
+          <span style="font-size: 11px">
+          (+{{(appliedSelectedItemList.length || 0) - 1}} {{'other'}} {{field.label && field.label.toString().split('').length <= 10 ? field.label : 'option'}})
+        </span>
+        }
+      </div>
+    }
+    <mat-select [formControl]="control"
+                multiple
+                #select
+                (closed)="clearFilter(true)"
+                [placeholder]="field.placeHolder && (appliedSelectedItemList.length || 0) == 0 ? field.placeHolder : ''"
+                panelClass="custom-select-panel">
+      <mat-select-trigger>
+        @if ((appliedSelectedItemList.length || 0) > 0) {
+          &nbsp;
+        } @else {
+          @if (field.placeHolder) {
+            <span class="placeholder-color">{{field.placeHolder}}</span>
+          } @else {
+            &nbsp;
+          }
+        }
+      </mat-select-trigger>
+
+      <div class="search-option mat-form-field-without-error">
+        <mat-form-field appearance="outline">
+          <input matInput placeholder="search" [(ngModel)]="value" (ngModelChange)="onFilterChange($event)" (keydown)="$event.stopPropagation()">
+          @if(!value || value == '') {
+
+            <div class="icon">
+              <svg class="search" viewBox="0 0 24 24">
+                <use xlink:href="#search"></use>
+              </svg>
+            </div>
+          }
+          @if (value && value !== '') {
+            <div class="icon cursor-pointer" (click)="clearFilter()">
+              <svg class="remove" viewBox="0 0 24 24">
+                <use xlink:href="#x-circle"></use>
+              </svg>
+            </div>
+          }
+        </mat-form-field>
+      </div>
+
+      @if (filteredItemList.length > 0) {
+        <div class="select-all">
+          <div class="custom-checkbox">
+            <input type="checkbox" id="selectAll"
+                   [checked]="isAllSelected()"
+                   (click)="toggleSelectAll()"
+                   [indeterminate]="isSomeSelected() && !isAllSelected()">
+            <label for="selectAll"
+                   [style.width]="field.width"
+                   [class.indeterminate]="isSomeSelected() && !isAllSelected()">
+            @if (!value || value == '') {
+              <span>
+                select all
+              </span>
+            }
+            @if (value && value !== '') {
+              <span>
+                add filtered
+              </span>
+            }
+
+            </label>
+          </div>
+        </div>
+      }
+      <mat-divider></mat-divider>
+
+      <div class="main-options">
+        @for (item of sortArrayFromSelectedOptions(filteredItemList, selectedItemList); track item) {
+          <mat-option (click)="itemClicked(item)" [value]="item">{{item[dropDownDescriptionField]}}</mat-option>
+        }
+        @if (filteredItemList.length == 0) {
+          <div class="empty-value">not found!</div>
+        }
+      </div>
+      <mat-divider></mat-divider>
+      <app-action-button [actions]="footerActions"></app-action-button>
+    </mat-select>
+    @for (validation of field.validators; track validation) {
+      <ng-container ngProjectAs="mat-error">
+        @if (form.get(field.key)?.hasError(validation.name)) {
+          <mat-error>{{validation.message}}</mat-error>
+        }
+      </ng-container>
+    }
+  </mat-form-field>
+</div>
+}
