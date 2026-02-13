@@ -2,7 +2,8 @@
   @if (field.label) {
     <label>{{field.label}}</label>
   }
-  <mat-form-field [class]="field.maskPrefix ? 'input-prefix' : field.isPassword ? 'input-suffix' : ''"
+  <mat-form-field [class]="field.maskPrefix ? 'input-prefix' : field.isPassword || field.hasDisabledInput ? 'input-suffix' : ''"
+                  subscriptSizing="dynamic"
                   [formGroup]="form" appearance="outline">
     <input appAutocompleteOff matInput
            [id]="field.key"
@@ -33,6 +34,13 @@
           </svg>
         }
 
+      </div>
+    }
+    @if (!field.isPassword && field.hasDisabledInput) {
+      <div class="suffix" matSuffix (click)="field.onClick && field.onClick()">
+        <svg>
+          <use xlink:href="#edit"></use>
+        </svg>
       </div>
     }
 

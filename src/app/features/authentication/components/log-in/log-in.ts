@@ -93,8 +93,20 @@ export class LogIn {
         key: 'SubmitUser',
         //isDisabled$: this.disableSubmitButton$,
         onClick: () => this.submit(),
-      }
+      },
+      {
+        isGridButton: false,
+        label: 'LOGIN WITH PHONE NUMBER',
+        displayClass: 'w-100',
+        cssClass: `${ActionButtonStyle.header.cssClass.PurpleAdd} w-100`,
+        key: 'PhoneOtpLogin',
+        onClick: () => this.router.navigate(['/login-phone']),
+      },
     ]
+  }
+
+  goForgotPassword(): void {
+    this.router.navigate(['/forgot-password']).then();
   }
 
   private submit(): void {
