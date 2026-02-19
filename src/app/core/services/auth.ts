@@ -1,10 +1,19 @@
 import { Injectable } from '@angular/core';
 import {Observable, tap} from 'rxjs';
-import {HttpClient, HttpHeaders} from '@angular/common/http';
+import {HttpClient} from '@angular/common/http';
 import { jwtDecode } from "jwt-decode";
 
 import {RouteTags} from '@core/enums';
-import {ILoginRequest, ILoginResponse, IUserInfo} from '@authentication/models';
+import {
+  ILoginRequest,
+  ILoginResponse,
+  IRequestOtpRequest,
+  IRequestResetPasswordOtpRequest,
+  IResetPasswordRequest,
+  IUserInfo,
+  IVerifyOtpRequest,
+  IVerifyResetPasswordOtpRequest
+} from '@authentication/models';
 import {Cookie} from '@core/services/cookie';
 
 interface TokenPayload {
@@ -28,6 +37,31 @@ export class AuthService {
         this.decodeToken();
       })
     );
+  }
+
+  requestOtp(requestOtpRequest: IRequestOtpRequest): Observable<any> {
+    return this.httpClient.post<any>(`${RouteTags.AuthAccount}RequestOtp`, requestOtpRequest);
+  }
+
+  verifyOtp(verifyOtpRequest: IVerifyOtpRequest): Observable<ILoginResponse> {
+    return this.httpClient.post<ILoginResponse>(`${RouteTags.AuthAccount}VerifyOtp`, verifyOtpRequest).pipe(
+      tap(tokens => {
+        this.saveTokens(tokens.access_token, tokens.refresh_token);
+        this.decodeToken();
+      })
+    );
+  }
+
+  requestResetPasswordOtp(request: IRequestResetPasswordOtpRequest): Observable<any> {
+    return this.httpClient.post<any>(`${RouteTags.AuthAccount}RequestResetPasswordOtp`, request);
+  }
+
+  verifyResetPasswordOtp(request: IVerifyResetPasswordOtpRequest): Observable<any> {
+    return this.httpClient.post<any>(`${RouteTags.AuthAccount}VerifyResetPasswordOtp`, request);
+  }
+
+  resetPassword(request: IResetPasswordRequest): Observable<any> {
+    return this.httpClient.post<any>(`${RouteTags.AuthAccount}ResetPassword`, request);
   }
 
   getUserInfo() {

@@ -59,6 +59,18 @@ export const routes: Routes = [
       import('@features/authentication/components/log-in/log-in')
         .then(c => c.LogIn)
   },
+  {
+    path: 'login-phone',
+    loadComponent: () =>
+      import('@features/authentication/components/login-phone/login-phone')
+        .then(c => c.LoginPhone)
+  },
+  {
+    path: 'forgot-password',
+    loadComponent: () =>
+      import('@features/authentication/components/forgot-password/forgot-password')
+        .then(c => c.ForgotPassword)
+  },
 
   { path: '**', redirectTo: 'study' }
 ];
