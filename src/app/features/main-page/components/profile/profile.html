@@ -1,0 +1,47 @@
+<div class="main-container">
+  <div class="profile-card">
+    <div class="title">Profile</div>
+
+    <div class="profile-header">
+      <div class="avatar">
+        <img src="/images/account-avatar.png" alt="User avatar">
+      </div>
+      <div class="identity">
+        @let user = userInfo();
+        <div class="name">{{ user?.username || '-' }}</div>
+        <div class="role">{{ userRole() || '-' }}</div>
+      </div>
+    </div>
+
+    <div class="profile-actions">
+      <button class="btn-primary-fill" type="button" (click)="openChangePassword()">Change Password</button>
+    </div>
+
+    <div class="study-section">
+      <div class="study-section-title">My Studies</div>
+
+      @if (loadingStudies()) {
+        <div class="empty">Loading...</div>
+      } @else if (studies().length === 0) {
+        <div class="empty">No studies found.</div>
+      } @else {
+        <div class="study-table">
+          <div class="study-head">
+            <span>Patient Name</span>
+            <span>Patient Id</span>
+            <span>Study Date</span>
+            <span>Tracing Code</span>
+          </div>
+          @for (study of studies(); track study.guid) {
+            <div class="study-row">
+              <span>{{ study.patientsName || '-' }}</span>
+              <span>{{ study.patientId || '-' }}</span>
+              <span>{{ study.studyDate || '-' }}</span>
+              <span>{{ study.tracingCode || '-' }}</span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

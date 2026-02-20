@@ -16,4 +16,8 @@ export class MainHttp {
     return this.httpClient.post(`${this.preUrl}changePassword`, password)
   }
 
+  getUserStudies() {
+    return this.httpClient.get(`${RouteTags.Study}GetUserStudies`);
+  }
+
 }

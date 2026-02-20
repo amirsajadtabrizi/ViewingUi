@@ -102,7 +102,10 @@
 
 
           </div>
-          <div class="change-password" (click)="openChangePassword()">Change password</div>
+          @if (!isUserRole) {
+            <div class="profile" (click)="openProfile()">Profile</div>
+            <div class="change-password" (click)="openChangePassword()">Change password</div>
+          }
           <div (click)="logout()" class="account-logout">
             <svg width="18" height="18" stroke="var(--red)" stroke-width="2">
               <use xlink:href="#log-out"></use>

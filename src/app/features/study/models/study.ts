@@ -28,6 +28,8 @@ export interface IStudyGid {
   studyInstanceUid: number,
   attachmentStatus: number;
   tracingCode: string;
+  phoneNumber?: string;
+  mobileNumber?: string;
 }
 
 export interface IStudyFilter {

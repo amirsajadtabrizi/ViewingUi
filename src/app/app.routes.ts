@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import {authGuard} from '@core/gaurds';
+import {authGuard, studyAccessGuard} from '@core/gaurds';
 
 export const routes: Routes = [
   // صفحه tracking باید اولین match خالی باشد و بدون guard
@@ -22,6 +22,7 @@ export const routes: Routes = [
       { path: '', redirectTo: 'study', pathMatch: 'full' },
       {
         path: 'study',
+        canActivate: [studyAccessGuard],
         loadComponent: () => import('@features/study/components/study/study')
           .then(c => c.Study),
       },
@@ -48,6 +49,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('@features/imaging-service-category/components/imaging-service-category/imaging-service-category')
             .then(c => c.ImagingServiceCategory),
+      },
+      {
+        path: 'profile',
+        loadComponent: () =>
+          import('@mainPage/components/profile/profile')
+            .then(c => c.Profile),
       }
     ]
   },

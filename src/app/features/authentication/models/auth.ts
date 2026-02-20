@@ -1,5 +1,5 @@
 export interface ILoginRequest {
-  username: string;
+  mobileNumber: string;
   password: string;
 }
 

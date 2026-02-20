@@ -43,23 +43,23 @@ export class LogIn {
         cssClass: 'd-flex-column',
         fields:
           [{
-            key: 'username',
+            key: 'mobileNumber',
             controlType: 'input',
             gridCssClass: 'd-flex-column mt-label-0',
             width: '100%',
             maxWidth: '280px',
-            placeHolder: 'Username',
+            placeHolder: 'شماره موبایل',
             validators: [
               {
                 name: "required",
                 validator: Validators.required,
-                message: "required!"
+                message: "الزامی است!"
               }
             ]
           },
             {
               key: 'password',
-              placeHolder: 'Password',
+              placeHolder: 'رمز عبور',
               gridCssClass: 'd-flex-column mt-label-0',
               width: '100%',
               maxWidth: '280px',
@@ -70,7 +70,7 @@ export class LogIn {
                 {
                   name: "required",
                   validator: Validators.required,
-                  message: "required!"
+                  message: "الزامی است!"
                 }
               ]
             },
@@ -87,7 +87,7 @@ export class LogIn {
     this.footerActions = [
       {
         isGridButton: false,
-        label: 'LOGIN',
+        label: 'ورود',
         displayClass:  'w-100',
         cssClass: `${ActionButtonStyle.header.cssClass.Add} w-100`,
         key: 'SubmitUser',
@@ -96,7 +96,7 @@ export class LogIn {
       },
       {
         isGridButton: false,
-        label: 'LOGIN WITH PHONE NUMBER',
+        label: 'ورود با کد یکبار مصرف',
         displayClass: 'w-100',
         cssClass: `${ActionButtonStyle.header.cssClass.PurpleAdd} w-100`,
         key: 'PhoneOtpLogin',
@@ -110,8 +110,8 @@ export class LogIn {
   }
 
   private submit(): void {
-    if(this.formGroup.controls['username'].invalid) {
-      this.formGroup.controls['username']?.markAsTouched();
+    if(this.formGroup.controls['mobileNumber'].invalid) {
+      this.formGroup.controls['mobileNumber']?.markAsTouched();
 
     }
     if(this.formGroup.controls['password'].invalid) {
@@ -126,12 +126,18 @@ export class LogIn {
       takeUntil(this.destroy$))
       .subscribe({
         next: value => {
-          this.router.navigate(['/study']).then()
+          this.navigateAfterLogin();
         },
         error: error => {
           console.log(error);
         }
     })
+  }
+
+  private navigateAfterLogin() {
+    const userRole = this.authService.getUserRole();
+    const targetRoute = userRole === 'User' ? '/profile' : '/study';
+    this.router.navigate([targetRoute]).then();
   }
 
   ngOnDestroy() {
