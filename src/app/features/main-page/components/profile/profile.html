@@ -1,36 +1,65 @@
 <div class="main-container">
   <div class="profile-card">
-    <div class="title">Profile</div>
-
     <div class="profile-header">
-      <div class="avatar">
-        <img src="/images/account-avatar.png" alt="User avatar">
+      <div class="profile-user">
+        <div class="avatar">
+          <img src="/images/account-avatar.png" alt="User avatar">
+        </div>
+        <div class="identity">
+          @let user = userInfo();
+          <div class="name">{{ user?.username || '-' }}</div>
+          <div class="role">{{ (userRole() || '').toLowerCase() === 'user' ? 'کاربر' : (userRole() || '-') }}</div>
+        </div>
       </div>
-      <div class="identity">
-        @let user = userInfo();
-        <div class="name">{{ user?.username || '-' }}</div>
-        <div class="role">{{ userRole() || '-' }}</div>
+      <div class="profile-actions">
+        <button class="btn-primary-fill" type="button" (click)="openChangePassword()">تغییر رمز عبور</button>
       </div>
-    </div>
-
-    <div class="profile-actions">
-      <button class="btn-primary-fill" type="button" (click)="openChangePassword()">Change Password</button>
     </div>
 
     <div class="study-section">
-      <div class="study-section-title">My Studies</div>
+      <div class="study-section-head">
+        <div class="study-section-title">اطلاعات من</div>
+        <div class="study-count">{{ studies().length }}</div>
+      </div>
 
       @if (loadingStudies()) {
-        <div class="empty">Loading...</div>
+        <div class="empty">در حال بارگذاری...</div>
       } @else if (studies().length === 0) {
-        <div class="empty">No studies found.</div>
+        <div class="empty">اطلاعاتی یافت نشد</div>
+      } @else if ((userRole() || '').toLowerCase() === 'user') {
+        <div class="study-cards" [class.single-card]="studies().length === 1">
+          @for (study of studies(); track study.guid) {
+            <div class="study-card-item">
+              <div class="study-field">
+                <div class="field-label">مراجعه کننده</div>
+                <div class="field-value">{{ study.patientsName || '-' }}</div>
+              </div>
+              <div class="study-field">
+                <div class="field-label">تاریخ تصویربرداری</div>
+                <div class="field-value">{{ formatStudyDate(study) }}</div>
+              </div>
+              <div class="study-field">
+                <div class="field-label">خدمت تصویربرداری</div>
+                <div class="field-value">{{ study.studyDescription || '-' }}</div>
+              </div>
+
+              <button
+                class="btn-primary-fill view-image-btn"
+                type="button"
+                [disabled]="openingStudyGuid() === study.guid"
+                (click)="openStudyImage(study)">
+                مشاهده تصویر
+              </button>
+            </div>
+          }
+        </div>
       } @else {
         <div class="study-table">
           <div class="study-head">
-            <span>Patient Name</span>
-            <span>Patient Id</span>
-            <span>Study Date</span>
-            <span>Tracing Code</span>
+            <span>نام بیمار</span>
+            <span>شناسه بیمار</span>
+            <span>تاریخ مطالعه</span>
+            <span>کد رهگیری</span>
           </div>
           @for (study of studies(); track study.guid) {
             <div class="study-row">

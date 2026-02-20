@@ -48,7 +48,7 @@ export class LogIn {
             gridCssClass: 'd-flex-column mt-label-0',
             width: '100%',
             maxWidth: '280px',
-            placeHolder: 'شماره موبایل',
+            placeHolder: 'نام کاربری',
             validators: [
               {
                 name: "required",

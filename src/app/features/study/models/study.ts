@@ -25,7 +25,8 @@ export interface IStudyGid {
   isTempEmergencyStudy: boolean;
   isDescriptionListed: boolean;
   isTempDescriptionStudy: boolean;
-  studyInstanceUid: number,
+  studyInstanceUid: string | number,
+  studyDescription?: string;
   attachmentStatus: number;
   tracingCode: string;
   phoneNumber?: string;
