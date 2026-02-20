@@ -36,6 +36,7 @@ import {ISendTracingCodeSms} from '@study/models';
     }
   `
 })
+
 export class SendTrackingCode {
 
   title = 'Send TrackingCode SMS';
@@ -48,7 +49,7 @@ export class SendTrackingCode {
   private _disableSubmitButton$ = new BehaviorSubject<boolean>(false);
   disableSubmitButton$: Observable<boolean> = this._disableSubmitButton$.asObservable();
   patternMobileNumber = '^0\\d{10}$';
-
+  isPhoneMode = false;
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: any,
               public dialogRef: MatDialogRef<SendTrackingCode>,
@@ -57,6 +58,8 @@ export class SendTrackingCode {
 
   ngOnInit(): void {
     this.currentUserRole = Number(this.authService.getUserRole());
+    this.isPhoneMode = !!this.data?.isPhoneMode;
+    this.title = this.isPhoneMode ? 'Add / Edit Phone Number' : 'Send TrackingCode SMS';
     this.makeUserFormElement();
     this.setFooterActions();
   }
@@ -74,6 +77,7 @@ export class SendTrackingCode {
             gridCssClass: 'd-flex-row label-30',
             width: '100%',
             placeHolder: 'please enter phone number ...',
+            value: this.data?.phoneNumber ?? '',
             validators: [
               {
                 name: "required",
@@ -100,7 +104,7 @@ export class SendTrackingCode {
     this.footerActions = [
       {
         isGridButton: false,
-        label: 'Submit',
+        label: this.isPhoneMode ? 'Save' : 'Submit',
         cssClass: ActionButtonStyle.header.cssClass.Add,
         key: 'SendTrackingCodeSMS',
         isDisabled$: this.disableSubmitButton$,
@@ -125,11 +129,15 @@ export class SendTrackingCode {
 
     const reqBody: ISendTracingCodeSms = {
       phoneNumber: this.formGroup.value.phoneNumber,
-      studyGuid: this.data,
+      studyGuid: this.data?.studyGuid ?? this.data,
     };
 
     this._disableSubmitButton$.next(true);
-    this.studyHttp.sendTracingCodeSms(reqBody).subscribe({
+    const request = this.isPhoneMode
+      ? this.studyHttp.setMobileNumberToStudy(reqBody)
+      : this.studyHttp.sendTracingCodeSms(reqBody);
+
+    request.subscribe({
       next: (data: any) => {
         this._disableSubmitButton$.next(false);
         this.closeDialog(Result.Ok);

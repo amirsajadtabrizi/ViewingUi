@@ -54,6 +54,10 @@ export class TopBar {
               private injector: Injector,
               private app: ApplicationRef) {}
 
+  get isUserRole() {
+    return this.authService.getUserRole() === 'User';
+  }
+
   ngOnInit() {
     this.onResize();
     this.getUserInfo();
@@ -340,6 +344,10 @@ export class TopBar {
         dialogRef.close();
       }, 1800000);
     });
+  }
+
+  openProfile() {
+    this.router.navigate(['/profile']).then(() => {});
   }
 
   ngOnDestroy() {

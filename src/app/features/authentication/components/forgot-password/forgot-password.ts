@@ -62,13 +62,13 @@ export class ForgotPassword {
               gridCssClass: 'd-flex-column mt-label-0',
               width: '100%',
               maxWidth: '280px',
-              placeHolder: 'Phone Number',
+              placeHolder: 'شماره موبایل',
               value: mobileValue ?? '',
               validators: [
                 {
                   name: 'required',
                   validator: Validators.required,
-                  message: 'required!'
+                  message: 'الزامی است!'
                 }
               ]
             }
@@ -90,7 +90,7 @@ export class ForgotPassword {
               gridCssClass: 'd-flex-column mt-label-0',
               width: '100%',
               maxWidth: '280px',
-              placeHolder: 'Phone Number',
+              placeHolder: 'شماره موبایل',
               value: mobileValue ?? '',
               disabled: true,
               hasDisabledInput: true,
@@ -99,7 +99,7 @@ export class ForgotPassword {
                 {
                   name: 'required',
                   validator: Validators.required,
-                  message: 'required!'
+                  message: 'الزامی است!'
                 }
               ]
             },
@@ -109,12 +109,12 @@ export class ForgotPassword {
               gridCssClass: 'd-flex-column mt-label-0',
               width: '100%',
               maxWidth: '280px',
-              placeHolder: 'OTP Code',
+              placeHolder: 'کد یکبار مصرف',
               validators: [
                 {
                   name: 'required',
                   validator: Validators.required,
-                  message: 'required!'
+                  message: 'الزامی است!'
                 }
               ]
             }
@@ -130,7 +130,7 @@ export class ForgotPassword {
         fields: [
           {
             key: 'newPassword',
-            placeHolder: 'New Password',
+            placeHolder: 'رمز عبور جدید',
             gridCssClass: 'd-flex-column mt-label-0',
             width: '100%',
             maxWidth: '280px',
@@ -141,18 +141,18 @@ export class ForgotPassword {
               {
                 name: 'required',
                 validator: Validators.required,
-                message: 'required!'
+                message: 'الزامی است!'
               },
               {
                 name: 'pattern',
                 validator: Validators.pattern(ForgotPassword.PASSWORD_COMPLEXITY_REGEX),
-                message: 'Password must include uppercase, lowercase, number and special character.'
+                message: 'رمز عبور باید شامل حروف بزرگ و کوچک، عدد و کاراکتر خاص باشد.'
               }
             ]
           },
           {
             key: 'confirmPassword',
-            placeHolder: 'Confirm Password',
+            placeHolder: 'تکرار رمز عبور',
             gridCssClass: 'd-flex-column mt-label-0',
             width: '100%',
             maxWidth: '280px',
@@ -163,12 +163,12 @@ export class ForgotPassword {
               {
                 name: 'required',
                 validator: Validators.required,
-                message: 'required!'
+                message: 'الزامی است!'
               },
               {
                 name: 'mismatch',
                 validator: () => null,
-                message: 'Confirm password does not match.'
+                message: 'تکرار رمز عبور مطابقت ندارد.'
               }
             ]
           }
@@ -194,7 +194,7 @@ export class ForgotPassword {
       this.footerActions = [
         {
           isGridButton: false,
-          label: 'SEND OTP CODE',
+          label: 'ارسال کد یکبار مصرف',
           displayClass: 'w-100',
           cssClass: `${ActionButtonStyle.header.cssClass.Add} w-100`,
           key: 'RequestResetOtp',
@@ -202,7 +202,7 @@ export class ForgotPassword {
         },
         {
           isGridButton: false,
-          label: 'BACK TO LOGIN',
+          label: 'بازگشت به ورود',
           displayClass: 'w-100',
           cssClass: `${ActionButtonStyle.header.cssClass.PurpleAdd} w-100`,
           key: 'BackToLogin',
@@ -216,19 +216,19 @@ export class ForgotPassword {
       this.footerActions = [
         {
           isGridButton: false,
-          label: 'VERIFY OTP CODE',
-          displayClass: 'w-100',
-          cssClass: `${ActionButtonStyle.header.cssClass.Add} w-100`,
-          key: 'VerifyResetOtp',
-          onClick: () => this.verifyResetOtp(),
-        },
-        {
-          isGridButton: false,
-          label: 'BACK TO LOGIN',
-          displayClass: 'w-100',
-          cssClass: `${ActionButtonStyle.header.cssClass.PurpleAdd} w-100`,
-          key: 'BackToLogin',
-          onClick: () => this.router.navigate(['/login']),
+        label: 'تایید کد یکبار مصرف',
+        displayClass: 'w-100',
+        cssClass: `${ActionButtonStyle.header.cssClass.Add} w-100`,
+        key: 'VerifyResetOtp',
+        onClick: () => this.verifyResetOtp(),
+      },
+      {
+        isGridButton: false,
+        label: 'بازگشت به ورود',
+        displayClass: 'w-100',
+        cssClass: `${ActionButtonStyle.header.cssClass.PurpleAdd} w-100`,
+        key: 'BackToLogin',
+        onClick: () => this.router.navigate(['/login']),
         }
       ];
       return;
@@ -237,7 +237,7 @@ export class ForgotPassword {
     this.footerActions = [
       {
         isGridButton: false,
-        label: 'RESET PASSWORD',
+        label: 'بازنشانی رمز عبور',
         displayClass: 'w-100',
         cssClass: `${ActionButtonStyle.header.cssClass.Add} w-100`,
         key: 'ResetPassword',
@@ -246,7 +246,7 @@ export class ForgotPassword {
       },
       {
         isGridButton: false,
-        label: 'BACK TO LOGIN',
+        label: 'بازگشت به ورود',
         displayClass: 'w-100',
         cssClass: `${ActionButtonStyle.header.cssClass.PurpleAdd} w-100`,
         key: 'BackToLogin',
@@ -271,10 +271,10 @@ export class ForgotPassword {
         this.step = 'verify-otp';
         this.makeFormElements(mobileValue);
         this.setFooterActions();
-        this.snackBar.open('Reset OTP code sent.', 'success');
+        this.snackBar.open('کد بازنشانی ارسال شد.', 'success');
       },
       error: (error) => {
-        this.snackBar.open(this.extractApiErrorMessage(error, 'Failed to send reset OTP code.'), 'error');
+        this.snackBar.open(this.extractApiErrorMessage(error, 'ارسال کد بازنشانی ناموفق بود.'), 'error');
       }
     });
   }
@@ -298,7 +298,7 @@ export class ForgotPassword {
       next: response => {
         const token = this.extractResetToken(response);
         if (!token) {
-          this.snackBar.open('Reset token not returned by server.', 'error');
+          this.snackBar.open('توکن بازنشانی از سرور دریافت نشد.', 'error');
           return;
         }
         this.resetToken = token;
@@ -307,7 +307,7 @@ export class ForgotPassword {
         this.setFooterActions();
       },
       error: (error) => {
-        this.snackBar.open(this.extractApiErrorMessage(error, 'OTP code is invalid.'), 'error');
+        this.snackBar.open(this.extractApiErrorMessage(error, 'کد یکبار مصرف نامعتبر است.'), 'error');
       }
     });
   }
@@ -326,7 +326,7 @@ export class ForgotPassword {
     const newPassword = this.formGroup.controls['newPassword'].value;
     const confirmPassword = this.formGroup.controls['confirmPassword'].value;
     if (newPassword !== confirmPassword) {
-      this.snackBar.open('New password and confirm password do not match.', 'error');
+      this.snackBar.open('رمز عبور جدید با تکرار آن مطابقت ندارد.', 'error');
       return;
     }
 
@@ -340,11 +340,11 @@ export class ForgotPassword {
       takeUntil(this.destroy$)
     ).subscribe({
       next: () => {
-        this.snackBar.open('Password changed successfully.', 'success');
+        this.snackBar.open('رمز عبور با موفقیت تغییر کرد.', 'success');
         this.router.navigate(['/login']).then();
       },
       error: (error) => {
-        this.snackBar.open(this.extractApiErrorMessage(error, 'Failed to reset password.'), 'error');
+        this.snackBar.open(this.extractApiErrorMessage(error, 'بازنشانی رمز عبور ناموفق بود.'), 'error');
       }
     });
   }

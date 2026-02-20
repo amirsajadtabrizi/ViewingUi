@@ -7,7 +7,7 @@ import {FormSet} from '@shared/form';
 import {EnumTools, isEqualTwoObject} from '@shared/utilities';
 import {FormComponent} from '@shared/form/components';
 import {IStudyFilter} from '@study/models';
-import {AttachmentStatusEnum, ModalityEnum, RoleEnum} from '@study/enums';
+import {AttachmentStatusEnum, ModalityEnum} from '@study/enums';
 import {RouteTags} from '@core/enums';
 
 @Component({
@@ -58,7 +58,7 @@ export class StudyFilter {
   destroy$: Subject<boolean> = new Subject<boolean>();
 
   @Output() filteredValueEmitter = new EventEmitter<IStudyFilter>();
-  idProperties = ['typistUserId', 'radiologistUserId', 'imagingServiceId']
+  idProperties: string[] = []
 
   get filterToggleValue() {
     return this._filterToggleValue$.getValue();
@@ -159,32 +159,6 @@ export class StudyFilter {
                 return {value: m.id, label: m.name};
               }))
             },
-            {
-              key: 'typistUserId',
-              label: 'Typist',
-              gridCssClass: 'd-flex-column mt-label-0 without-error',
-              width: '182px',
-              maxWidth: '182px',
-              placeHolder: 'select typist ...',
-              controlType: 'autocomplete',
-              dropDownValueField: 'id',
-              dropDownDescriptionField: 'displayName',
-              serviceName: `${RouteTags.User}GetPagedList?`,
-              queryParams: `page=1&pageSize=10&roleId=${RoleEnum.Typist}&lastName=`,
-            },
-            {
-              key: 'radiologistUserId',
-              label: 'Radiologist',
-              gridCssClass: 'd-flex-column mt-label-0 without-error',
-              width: '182px',
-              maxWidth: '182px',
-              controlType: 'autocomplete',
-              placeHolder: 'select radiologist ...',
-              dropDownValueField: 'id',
-              dropDownDescriptionField: 'displayName',
-              serviceName: `${RouteTags.User}GetPagedList?`,
-              queryParams: `page=1&pageSize=10&roleId=${RoleEnum.Radiologist}&lastName=`,
-            },
             /*{
               key: 'limitationDate',
               label: 'Limitation Date',
@@ -197,19 +171,6 @@ export class StudyFilter {
               //dateStartView: 'multi-year',
               //dateSidebar: 'hide'
             },*/
-            {
-              key: 'imagingServiceId',
-              label: 'Imaging Service',
-              gridCssClass: 'd-flex-column mt-label-0 without-error',
-              width: '182px',
-              maxWidth: '182px',
-              controlType: 'autocomplete',
-              placeHolder: 'select imagingService ...',
-              dropDownValueField: 'id',
-              dropDownDescriptionField: 'name',
-              serviceName: `${RouteTags.ImagingService}GetPagedList?`,
-              queryParams: `page=1&pageSize=10&serviceName=`,
-            },
             {
               key: 'submit',
               label: 'Search',

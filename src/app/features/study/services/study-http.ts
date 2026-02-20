@@ -38,4 +38,8 @@ export class StudyHttp {
   sendTracingCodeSms(req: ISendTracingCodeSms) {
     return this.httpClient.post(`${this.preUrl}SendTracingCodeSms`, req);
   }
+
+  setMobileNumberToStudy(req: ISendTracingCodeSms) {
+    return this.httpClient.post(`${this.preUrl}SetMobileNumberToStudy`, req);
+  }
 }

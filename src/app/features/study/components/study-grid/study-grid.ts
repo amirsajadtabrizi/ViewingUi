@@ -12,7 +12,7 @@ import {
 } from 'ag-grid-enterprise';
 import {ColDef} from 'ag-grid-community';
 
-import {ErrorPageComponent, SpinnerOverlayComponent} from "@shared/components";
+import {ConfirmModalComponent, ErrorPageComponent, SpinnerOverlayComponent} from "@shared/components";
 import {SnackBarAdapterService} from '@shared/services';
 import {isEqualTwoObject} from '@shared/utilities';
 import {ActionButtonComponent} from '@shared/action-button/components';
@@ -24,7 +24,7 @@ import {IStudyFilter, IStudyGid} from '@study/models';
 import {StudyConvertor} from '@study/utilities';
 import {AuthService} from '@core/services';
 import {Result} from '@shared/enums';
-import {StudyAttachment, StudyRecord, StudySetImagingService} from '@study/components';
+import {StudyRecord} from '@study/components';
 import {UserRoleEnum} from '@study/enums';
 import {SendTrackingCode} from '@study/components/send-tracking-code/send-tracking-code';
 
@@ -179,37 +179,25 @@ export class StudyGrid extends AbstractServerSide {
       {field: 'patientsName', pinned: 'left', width: 80, headerName: 'Patients Name', valueGetter: p => StudyConvertor.emptyString(p.data.patientsName)},
       {field: 'patientId', headerName: 'Patient Id', valueGetter: p => StudyConvertor.emptyString(p.data.patientId)},
       {field: 'patientsAge', headerName: 'Patients Age', valueGetter: p => StudyConvertor.emptyString(p.data.patientsAge)},
-      {field: 'studyDate', headerName: 'Study Date', valueGetter: p => StudyConvertor.dateTimeFormatter(p.data.studyDate)},
-      {field: 'serviceName', headerName: 'Service Name', valueGetter: p => StudyConvertor.emptyString(p.data.serviceName)},
-      {field: 'typistUser', headerName: 'Typist', valueGetter: p => StudyConvertor.emptyString(p.data.typistUser)},
-      {field: 'doctorUser', headerName: 'Doctor', valueGetter: p => StudyConvertor.emptyString(p.data.doctorUser)},
+      {field: 'studyDate', headerName: 'Study Date', valueGetter: p => StudyConvertor.emptyString(p.data.studyDate)},
+      {field: 'mobileNumber', headerName: 'Phone Number', valueGetter: p => StudyConvertor.emptyString(p.data.mobileNumber)},
       {field: 'tracingCode', headerName: 'TracingCode', valueGetter: p => StudyConvertor.emptyString(p.data.tracingCode)},
       {
         field: 'actions', pinned: 'right', headerName: 'Actions', cellRenderer: ActionButtonComponent,
         cellRendererParams: (params: any) => {
           let actions: IActionButton[] = [];
 
+          actions.push({
+            isGridButton: true,
+            icon: ActionButtonStyle.grid.icon.Edit,
+            tooltip: params.data.mobileNumber ? 'edit phone number' : 'add phone number',
+            cssClass: ActionButtonStyle.grid.cssClass.Edit,
+            key: 'AddOrEditPhoneNumber',
+            onClick: () => this.openPhoneNumberModal(params.data)
+          });
+
           if (this.authService.getUserRole() == UserRoleEnum.SuperAdmin || this.authService.getUserRole() == UserRoleEnum.Typist) {
-            actions.push(
-              {
-                isGridButton: true,
-                icon: ActionButtonStyle.grid.icon.Edit,
-                tooltip: 'set imagingservice',
-                cssClass: ActionButtonStyle.grid.cssClass.Edit,
-                key: 'SetImagingService',
-                onClick: (e: any) => this.setImagingServiceToStudy(params.data)
-              },
-              {
-                isGridButton: true,
-                icon: ActionButtonStyle.grid.icon.AttachSquare,
-                tooltip: 'attachment',
-                cssClass: ActionButtonStyle.grid.cssClass.Modify,
-                //isDisabled: !params.data.hasAttachment,
-                key: 'DownloadAttachment',
-                onClick: () => this.openAttachmentModal(params.data)
-              }
-            )
-            if(params.data.serviceName && params.data.serviceName !== '') {
+            if (params.data.serviceName && params.data.serviceName !== '') {
               actions.push(
                 {
                   isGridButton: true,
@@ -255,10 +243,10 @@ export class StudyGrid extends AbstractServerSide {
                 {
                   isGridButton: true,
                   icon: ActionButtonStyle.grid.icon.Message,
-                  tooltip: 'send tracingCode sms',
+                  tooltip: this.hasPhoneNumber(params.data.mobileNumber) ? 'send tracingCode sms' : 'phone number is required',
                   cssClass: ActionButtonStyle.grid.cssClass.View,
                   key: 'SendTracingCodeSms',
-                  onClick: (e: any) => this.openSendSmsModal(params.data)
+                  onClick: () => this.onSendTracingCodeSms(params.data)
                 }
               )
             } else {
@@ -275,11 +263,13 @@ export class StudyGrid extends AbstractServerSide {
             }
           }
 
-          params.column.actualWidth = (actions.length * 24) + ((actions.length-1)*8) + 16;
+          const actionCount = Math.max(actions.length, 1);
+          params.column.actualWidth = (actionCount * 24) + ((actionCount - 1) * 8) + 16;
 
           return { actions };
         },
-        initialWidth: this.authService.getUserRole() == UserRoleEnum.SuperAdmin || this.authService.getUserRole() == UserRoleEnum.Typist ? 100 : 80,
+        minWidth: 56,
+        initialWidth: this.authService.getUserRole() == UserRoleEnum.SuperAdmin || this.authService.getUserRole() == UserRoleEnum.Typist ? 130 : 110,
       },
     ]
   }
@@ -297,43 +287,6 @@ export class StudyGrid extends AbstractServerSide {
           minWidth: 80,
         }
     } as ColDef;
-  }
-
-  private setImagingServiceToStudy(data: IStudyGid) {
-    this.selectedRowId.set(data.guid)
-    const dialogRef = this.dialog.open(StudySetImagingService, {
-      scrollStrategy: this.overlay.scrollStrategies.noop(),
-      width: this.innerWidth >= 600 ? '500px' : '100%',
-      maxWidth: this.innerWidth >= 600 ? '500px' : '100%',
-      autoFocus: false,
-      disableClose: true,
-      panelClass: this.innerWidth >= 600 ? '' : 'full-page-dialog',
-      position: {
-        top: this.innerWidth >= 600 ? '' : '52px',
-        right: this.innerWidth >= 600 ? '' : '0'
-      },
-      data: data.guid
-    });
-
-    dialogRef.afterClosed().pipe(takeUntil(this.destroy$)).subscribe((result) => {
-      this.selectedRowId.set(null)
-      this.gridApi.redrawRows();
-      if (result === Result.Ok) {
-        this.snackBar.open('Set ImagingService to Study successfully.', 'success');
-        this.gridApi.refreshServerSide();
-      }
-      if (result === Result.Error) {
-        this.snackBar.open('Set ImagingService to Study encountered an error.', 'error');
-      }
-    });
-
-    // close after 20 mins
-    dialogRef.afterOpened().pipe(takeUntil(this.destroy$)).subscribe(_ => {
-      setTimeout(() => {
-        dialogRef.close();
-      }, 1800000);
-    });
-
   }
 
   private downloadTemplate(data: IStudyGid) {
@@ -383,42 +336,6 @@ export class StudyGrid extends AbstractServerSide {
       this.selectedStudiesGuId = [];
     }
     this.selectedStudiesGuIdEmitter.emit(this.selectedStudiesGuId);
-  }
-
-  private openAttachmentModal(data: IStudyGid) {
-    this.selectedRowId.set(data.guid);
-    const dialogRef = this.dialog.open(StudyAttachment, {
-      scrollStrategy: this.overlay.scrollStrategies.noop(),
-      width: this.innerWidth >= 600 ? '400px' : '100%',
-      maxWidth: this.innerWidth >= 600 ? '400px' : '100%',
-      autoFocus: false,
-      disableClose: true,
-      position: {
-        top: this.innerWidth >= 600 ? '100px' : '52px',
-      },
-      panelClass: this.innerWidth >= 600 ? '' : 'full-page-dialog',
-      data: data
-    });
-
-    dialogRef.afterClosed().pipe(takeUntil(this.destroy$)).subscribe((result) => {
-      this.selectedRowId.set(null)
-      this.gridApi.redrawRows();
-      if (result === Result.Ok) {
-        this.snackBar.open('template uploaded successfully.', 'success');
-        this.gridApi.refreshServerSide();
-      }
-      if (result === Result.Error) {
-        this.snackBar.open('upload template encountered an error.', 'error');
-      }
-    });
-
-    // close after 20 mins
-    dialogRef.afterOpened().pipe(takeUntil(this.destroy$)).subscribe(_ => {
-      setTimeout(() => {
-        dialogRef.close();
-      }, 1800000);
-    });
-
   }
 
   private openRecordVoiceModal(data: IStudyGid, isRecord = true) {
@@ -481,7 +398,7 @@ export class StudyGrid extends AbstractServerSide {
     })
   }
 
-  private openSendSmsModal(data: IStudyGid) {
+  private openPhoneNumberModal(data: IStudyGid) {
     this.selectedRowId.set(data.guid)
     const dialogRef = this.dialog.open(SendTrackingCode, {
       scrollStrategy: this.overlay.scrollStrategies.noop(),
@@ -494,18 +411,18 @@ export class StudyGrid extends AbstractServerSide {
         top: this.innerWidth >= 600 ? '' : '52px',
         right: this.innerWidth >= 600 ? '' : '0'
       },
-      data: data.guid
+      data: {studyGuid: data.guid, phoneNumber: data.mobileNumber, isPhoneMode: true}
     });
 
     dialogRef.afterClosed().pipe(takeUntil(this.destroy$)).subscribe((result) => {
       this.selectedRowId.set(null)
       this.gridApi.redrawRows();
       if (result === Result.Ok) {
-        this.snackBar.open('Send tracking Code sms successfully.', 'success');
+        this.snackBar.open('Phone number saved successfully.', 'success');
         this.gridApi.refreshServerSide();
       }
       if (result === Result.Error) {
-        this.snackBar.open('Send tracking Code sms encountered an error.', 'error');
+        this.snackBar.open('Saving phone number encountered an error.', 'error');
       }
     });
 
@@ -515,7 +432,81 @@ export class StudyGrid extends AbstractServerSide {
         dialogRef.close();
       }, 1800000);
     });
+  }
 
+  private openSendSmsConfirmModal(data: IStudyGid) {
+    this.selectedRowId.set(data.guid);
+    const dialogRef = this.dialog.open(ConfirmModalComponent, {
+      scrollStrategy: this.overlay.scrollStrategies.noop(),
+      width: this.innerWidth >= 600 ? '400px' : '100%',
+      maxWidth: this.innerWidth >= 600 ? '400px' : '100%',
+      autoFocus: false,
+      disableClose: true,
+      panelClass: this.innerWidth >= 600 ? '' : 'full-page-dialog',
+      position: {
+        top: this.innerWidth >= 600 ? '100px' : '52px',
+      },
+      data: {
+        headerTitle: 'Send Tracking Code SMS',
+        context: `Are you sure you want to send tracking code SMS to ${data.mobileNumber}?`,
+        icon: '#message',
+        btnCancel: {name: 'No'},
+        btnSubmit: {name: 'Yes'},
+        onEvent: (event: any) => {
+          if (event.action === 'confirm') {
+            this.sendTrackingCodeSms(data, dialogRef);
+          }
+        }
+      }
+    });
+
+    dialogRef.afterClosed().pipe(takeUntil(this.destroy$)).subscribe((result) => {
+      this.selectedRowId.set(null)
+      this.gridApi.redrawRows();
+    });
+
+    // close after 20 mins
+    dialogRef.afterOpened().pipe(takeUntil(this.destroy$)).subscribe(_ => {
+      setTimeout(() => {
+        dialogRef.close();
+      }, 1800000);
+    });
+
+  }
+
+  private onSendTracingCodeSms(data: IStudyGid) {
+    if (!this.hasPhoneNumber(data.mobileNumber)) {
+      this.snackBar.open('Add phone number first.', 'error');
+      return;
+    }
+    this.openSendSmsConfirmModal(data);
+  }
+
+  private sendTrackingCodeSms(data: IStudyGid, dialogRef: any) {
+    if (!this.hasPhoneNumber(data.mobileNumber)) {
+      this.snackBar.open('Phone number is required.', 'error');
+      dialogRef.close();
+      return;
+    }
+
+    this.studyHttpService.sendTracingCodeSms({
+      studyGuid: data.guid,
+      phoneNumber: data.mobileNumber as string
+    }).pipe(takeUntil(this.destroy$)).subscribe({
+      next: () => {
+        dialogRef.close(Result.Ok);
+        this.snackBar.open('Send tracking Code sms successfully.', 'success');
+        this.gridApi.refreshServerSide();
+      },
+      error: () => {
+        dialogRef.close(Result.Error);
+        this.snackBar.open('Send tracking Code sms encountered an error.', 'error');
+      }
+    });
+  }
+
+  private hasPhoneNumber(phoneNumber?: string): boolean {
+    return !!phoneNumber && phoneNumber.trim().length > 0;
   }
 
   getRowClass(params: any) {

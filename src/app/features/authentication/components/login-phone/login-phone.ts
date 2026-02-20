@@ -54,7 +54,7 @@ export class LoginPhone {
             gridCssClass: 'd-flex-column mt-label-0',
             width: '100%',
             maxWidth: '280px',
-            placeHolder: 'Phone Number',
+            placeHolder: 'شماره موبایل',
             value: phoneNumberValue ?? '',
             disabled: this.showOtpInput,
             hasDisabledInput: this.showOtpInput,
@@ -63,7 +63,7 @@ export class LoginPhone {
               {
                 name: 'required',
                 validator: Validators.required,
-                message: 'required!'
+                message: 'الزامی است!'
               }
             ]
           }
@@ -78,12 +78,12 @@ export class LoginPhone {
         gridCssClass: 'd-flex-column mt-label-0',
         width: '100%',
         maxWidth: '280px',
-        placeHolder: 'OTP Code',
+        placeHolder: 'کد یکبار مصرف',
         validators: [
           {
             name: 'required',
             validator: Validators.required,
-            message: 'required!'
+            message: 'الزامی است!'
           }
         ]
       });
@@ -108,7 +108,7 @@ export class LoginPhone {
       this.footerActions = [
         {
           isGridButton: false,
-          label: 'SEND OTP CODE',
+          label: 'ارسال کد یکبار مصرف',
           displayClass: 'w-100',
           cssClass: `${ActionButtonStyle.header.cssClass.Add} w-100`,
           key: 'SendOtpCode',
@@ -116,7 +116,7 @@ export class LoginPhone {
         },
         {
           isGridButton: false,
-          label: 'BACK TO USERNAME LOGIN',
+          label: 'بازگشت به ورود با رمز عبور',
           displayClass: 'w-100',
           cssClass: `${ActionButtonStyle.header.cssClass.PurpleAdd} w-100`,
           key: 'BackToUsernameLogin',
@@ -129,7 +129,7 @@ export class LoginPhone {
     this.footerActions = [
       {
         isGridButton: false,
-        label: 'LOGIN',
+        label: 'ورود',
         displayClass: 'w-100',
         cssClass: `${ActionButtonStyle.header.cssClass.Add} w-100`,
         key: 'SubmitPhoneOtp',
@@ -138,7 +138,7 @@ export class LoginPhone {
       },
       {
         isGridButton: false,
-        label: 'BACK TO USERNAME LOGIN',
+        label: 'بازگشت به ورود با رمز عبور',
         displayClass: 'w-100',
         cssClass: `${ActionButtonStyle.header.cssClass.PurpleAdd} w-100`,
         key: 'BackToUsernameLogin',
@@ -168,10 +168,10 @@ export class LoginPhone {
         this.showOtpInput = true;
         this.makeLoginFormElement(phoneNumberValue);
         this.setFooterActions();
-        this.snackBar.open('OTP code sent.', 'success');
+        this.snackBar.open('کد یکبار مصرف ارسال شد.', 'success');
       },
       error: (error) => {
-        this.snackBar.open(this.extractApiErrorMessage(error, 'Failed to send OTP code.'), 'error');
+        this.snackBar.open(this.extractApiErrorMessage(error, 'ارسال کد یکبار مصرف ناموفق بود.'), 'error');
       }
     });
   }
@@ -201,10 +201,10 @@ export class LoginPhone {
       takeUntil(this.destroy$)
     ).subscribe({
       next: () => {
-        this.router.navigate(['/study']).then();
+        this.navigateAfterLogin();
       },
       error: (error) => {
-        this.snackBar.open(this.extractApiErrorMessage(error, 'OTP code is invalid.'), 'error');
+        this.snackBar.open(this.extractApiErrorMessage(error, 'کد یکبار مصرف نامعتبر است.'), 'error');
       }
     });
   }
@@ -226,8 +226,15 @@ export class LoginPhone {
       || fallback;
   }
 
+
+  private navigateAfterLogin() {
+    const userRole = this.authService.getUserRole();
+    const targetRoute = userRole === 'User' ? '/profile' : '/study';
+    this.router.navigate([targetRoute]).then();
+  }
   ngOnDestroy() {
     this.destroy$.next(true);
     this.destroy$.unsubscribe();
   }
 }
+

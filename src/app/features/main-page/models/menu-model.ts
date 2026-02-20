@@ -12,7 +12,7 @@ export interface IMenu {
 }
 
 export const MENU: IMenu[]  = [
-  {isActive: false ,visible: true ,isHeader: true, title: 'Study', link: '/study', id: 'menu-study', level: 0, icon: '', role:[1,2,3,4,5,6,7,8], subMenu: []},
+  {isActive: false ,visible: true ,isHeader: true, title: 'Study', link: '/study', id: 'menu-study', level: 0, icon: '', role:[1,3,4,5,6,7,8], subMenu: []},
   /*{isActive: false ,visible: true ,isHeader: true, title: 'User management', link: '/users', id: 'menu-user', level: 0, icon: '', role:[1,5], subMenu: []},*/
   {isActive: false ,visible: true ,isHeader: true, title: 'management', id: 'menu-management', link: '', level: 0, icon: '', role:[1,5], subMenu: [
       {isActive: false, visible: true ,isHeader: false, title: 'User management', id: 'menu-user-management', level: 1, link: '/users', icon: '', role:[1,5]},
