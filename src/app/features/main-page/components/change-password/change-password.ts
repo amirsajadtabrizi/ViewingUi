@@ -33,14 +33,17 @@ export class ChangePassword {
   setPassword = false;
   setconfirmPassword = false;
   patternPassword = '(?=.*\\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#\$%\^\&*\)\(+=]).*';
+  isUserRole = false;
 
 
 
   constructor(public dialogRef: MatDialogRef<ChangePassword>,
+              private authService: AuthService,
               private mainHttpService: MainHttp,
               private snackBarAdapterService: SnackBarAdapterService) {}
 
   ngOnInit() {
+    this.isUserRole = (this.authService.getUserRole() || '').toLowerCase() === 'user';
     this.makeChangePasswordFormElements();
     this.setFooterActions()
   }
@@ -53,7 +56,7 @@ export class ChangePassword {
           [
             {
               key: 'oldPassword',
-              label: 'Current Password',
+              label: this.t('currentPassword'),
               gridCssClass: 'd-flex-column mt-label-0',
               width: '100%',
               maxWidth: '270px',
@@ -64,13 +67,13 @@ export class ChangePassword {
                 {
                   name: "required",
                   validator: Validators.required,
-                  message: "Current password is required!"
+                  message: this.t('currentPasswordRequired')
                 }
               ]
             },
             {
               key: 'newPassword',
-              label: 'New Password',
+              label: this.t('newPassword'),
               gridCssClass: 'd-flex-column mt-label-0 special-height-error',
               width: '100%',
               maxWidth: '270px',
@@ -82,23 +85,23 @@ export class ChangePassword {
                 {
                   name: "required",
                   validator: Validators.required,
-                  message: "New password is required!"
+                  message: this.t('newPasswordRequired')
                 },
                 {
                   name: 'minlength',
                   validator: Validators.minLength(8),
-                  message: "The new password must be at least 8 characters!"
+                  message: this.t('newPasswordMinLength')
                 },
                 {
                   name: 'pattern',
                   validator: Validators.pattern(this.patternPassword),
-                  message: "The new password must contain uppercase and lowercase, numbers, and at least one special character such as @ or # or ..."
+                  message: this.t('newPasswordPattern')
                 }
               ]
             },
             {
               key: 'confirmPassword',
-              label: 'Confirm Password',
+              label: this.t('confirmPassword'),
               gridCssClass: 'd-flex-column mt-label-0 special-height-error',
               width: '100%',
               maxWidth: '270px',
@@ -110,17 +113,17 @@ export class ChangePassword {
                 {
                   name: "required",
                   validator: Validators.required,
-                  message: "Confirm password is required!"
+                  message: this.t('confirmPasswordRequired')
                 },
                 {
                   name: 'minlength',
                   validator: Validators.minLength(8),
-                  message: "The confirm password must be at least 8 characters!"
+                  message: this.t('confirmPasswordMinLength')
                 },
                 {
                   name: 'pattern',
                   validator: Validators.pattern(this.patternPassword),
-                  message: "The confirm password must contain uppercase and lowercase, numbers, and at least one special character such as @ or # or ..."
+                  message: this.t('confirmPasswordPattern')
                 }
               ]
             },
@@ -139,19 +142,19 @@ export class ChangePassword {
           [{
             name: "required",
             validator: Validators.required,
-            message: "New password is required!"
+            message: this.t('newPasswordRequired')
           }, {
             name: "mustMatch",
             validator: MustMatch(form, 'newPassword', 'confirmPassword'),
-            message: "The new password and the confirm password must be the same."
+            message: this.t('passwordMatch')
           }, {
             name: 'minlength',
             validator: Validators.minLength(8),
-            message: "The new password must be at least 8 characters!"
+            message: this.t('newPasswordMinLength')
           }, {
             name: 'pattern',
             validator: Validators.pattern(this.patternPassword),
-            message: "The new password must contain uppercase and lowercase, numbers, and at least one special character such as @ or # or ..."
+            message: this.t('newPasswordPattern')
           }]
         const passwordField = this.changePasswordFormElements[0].fields.find((field) => field.key === 'newPassword');
         if (passwordField) {
@@ -175,19 +178,19 @@ export class ChangePassword {
           [{
             name: "required",
             validator: Validators.required,
-            message: "Confirm password is required!"
+            message: this.t('confirmPasswordRequired')
           },{
             name: "mustMatch",
             validator: MustMatch(form, 'newPassword', 'confirmPassword'),
-            message: "The new password and the confirm password must be the same."
+            message: this.t('passwordMatch')
           }, {
             name: 'minlength',
             validator: Validators.minLength(8),
-            message: "The confirm password must be at least 8 characters!"
+            message: this.t('confirmPasswordMinLength')
           }, {
             name: 'pattern',
             validator: Validators.pattern(this.patternPassword),
-            message: "The confirm password must contain uppercase and lowercase, numbers, and at least one special character such as @ or # or ..."
+            message: this.t('confirmPasswordPattern')
           }]
         const confirmPasswordField = this.changePasswordFormElements[0].fields.find((field) => field.key === 'confirmPassword');
         if(confirmPasswordField) {
@@ -212,7 +215,7 @@ export class ChangePassword {
     this.footerActions = [
       {
         isGridButton: false,
-        label: 'Submit',
+        label: this.t('submit'),
         displayClass:  'w-50',
         cssClass: `${ActionButtonStyle.header.cssClass.Accept} w-100`,
         key: 'SubmitChangePassword',
@@ -221,7 +224,7 @@ export class ChangePassword {
       },
       {
         isGridButton: false,
-        label: 'Cancel',
+        label: this.t('cancel'),
         displayClass:  'w-50',
         cssClass: `${ActionButtonStyle.header.cssClass.Cancel} w-100`,
         key: 'CancelChangePassword',
@@ -251,17 +254,63 @@ export class ChangePassword {
         next: data => {
           this._disableSubmitButton$.next(false);
           this.closeDialog(Result.Ok);
-          this.snackBarAdapterService.open('Your password changed successfully.', 'info');
+          this.snackBarAdapterService.open(this.t('changePasswordSuccess'), 'info');
         },
         error: err => {
           this._disableSubmitButton$.next(false);
-          this.snackBarAdapterService.open('Change password encountered an error.', 'error');
+          this.snackBarAdapterService.open(this.t('changePasswordError'), 'error');
         } });
   }
 
   ngOnDestroy() {
     this.destroy$.next(true);
     this.destroy$.unsubscribe();
+  }
+
+  t(key: string): string {
+    if (!this.isUserRole) {
+      const en: Record<string, string> = {
+        modalTitle: 'Change Password',
+        modalText: 'Please enter your current password and then select your new password.',
+        currentPassword: 'Current Password',
+        currentPasswordRequired: 'Current password is required!',
+        newPassword: 'New Password',
+        newPasswordRequired: 'New password is required!',
+        newPasswordMinLength: 'The new password must be at least 8 characters!',
+        newPasswordPattern: 'The new password must contain uppercase and lowercase, numbers, and at least one special character such as @ or # or ...',
+        confirmPassword: 'Confirm Password',
+        confirmPasswordRequired: 'Confirm password is required!',
+        confirmPasswordMinLength: 'The confirm password must be at least 8 characters!',
+        confirmPasswordPattern: 'The confirm password must contain uppercase and lowercase, numbers, and at least one special character such as @ or # or ...',
+        passwordMatch: 'The new password and the confirm password must be the same.',
+        submit: 'Submit',
+        cancel: 'Cancel',
+        changePasswordSuccess: 'Your password changed successfully.',
+        changePasswordError: 'Change password encountered an error.'
+      };
+      return en[key] ?? key;
+    }
+
+    const fa: Record<string, string> = {
+      modalTitle: 'تغییر رمز عبور',
+      modalText: 'لطفا رمز عبور فعلی را وارد کنید و سپس رمز عبور جدید خود را انتخاب کنید.',
+      currentPassword: 'رمز عبور فعلی',
+      currentPasswordRequired: 'رمز عبور فعلی الزامی است!',
+      newPassword: 'رمز عبور جدید',
+      newPasswordRequired: 'رمز عبور جدید الزامی است!',
+      newPasswordMinLength: 'رمز عبور جدید باید حداقل ۸ کاراکتر باشد!',
+      newPasswordPattern: 'رمز عبور جدید باید شامل حروف بزرگ و کوچک، عدد و حداقل یک کاراکتر خاص مانند @ یا # باشد.',
+      confirmPassword: 'تکرار رمز عبور',
+      confirmPasswordRequired: 'تکرار رمز عبور الزامی است!',
+      confirmPasswordMinLength: 'تکرار رمز عبور باید حداقل ۸ کاراکتر باشد!',
+      confirmPasswordPattern: 'تکرار رمز عبور باید شامل حروف بزرگ و کوچک، عدد و حداقل یک کاراکتر خاص مانند @ یا # باشد.',
+      passwordMatch: 'رمز عبور جدید و تکرار آن باید یکسان باشند.',
+      submit: 'ثبت',
+      cancel: 'انصراف',
+      changePasswordSuccess: 'رمز عبور با موفقیت تغییر کرد.',
+      changePasswordError: 'خطا در تغییر رمز عبور.'
+    };
+    return fa[key] ?? key;
   }
 
 }

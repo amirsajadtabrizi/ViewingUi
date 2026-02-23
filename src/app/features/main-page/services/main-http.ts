@@ -17,7 +17,11 @@ export class MainHttp {
   }
 
   getUserStudies() {
-    return this.httpClient.get(`${RouteTags.Study}GetUserStudies`);
+    return this.httpClient.post(`${RouteTags.Study}GetUserStudies`, {});
+  }
+
+  getStudyByStudyInstanceUid(studyInstanceUid: string | number) {
+    return this.httpClient.post<any>(`${RouteTags.Study}GetStudyByStudyInstanceUid`, {studyInstanceUid});
   }
 
 }
