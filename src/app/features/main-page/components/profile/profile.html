@@ -3,16 +3,25 @@
     <div class="profile-header">
       <div class="profile-user">
         <div class="avatar">
-          <img src="/images/account-avatar.png" alt="User avatar">
+          <img src="/images/account-avatar.png" alt="User avatar" />
         </div>
         <div class="identity">
           @let user = userInfo();
           <div class="name">{{ user?.username || '-' }}</div>
-          <div class="role">{{ (userRole() || '').toLowerCase() === 'user' ? 'کاربر' : (userRole() || '-') }}</div>
+          <div class="role">
+            {{ (userRole() || '').toLowerCase() === 'user' ? 'کاربر' :
+            (userRole() || '-') }}
+          </div>
         </div>
       </div>
       <div class="profile-actions">
-        <button class="btn-primary-fill" type="button" (click)="openChangePassword()">تغییر رمز عبور</button>
+        <button
+          class="btn-primary-fill"
+          type="button"
+          (click)="openChangePassword()"
+        >
+          تغییر رمز عبور
+        </button>
       </div>
     </div>
 
@@ -23,53 +32,52 @@
       </div>
 
       @if (loadingStudies()) {
-        <div class="empty">در حال بارگذاری...</div>
+      <div class="empty">در حال بارگذاری...</div>
       } @else if (studies().length === 0) {
-        <div class="empty">اطلاعاتی یافت نشد</div>
+      <div class="empty">اطلاعاتی یافت نشد</div>
       } @else if ((userRole() || '').toLowerCase() === 'user') {
-        <div class="study-cards" [class.single-card]="studies().length === 1">
-          @for (study of studies(); track study.guid) {
-            <div class="study-card-item">
-              <div class="study-field">
-                <div class="field-label">مراجعه کننده</div>
-                <div class="field-value">{{ study.patientsName || '-' }}</div>
-              </div>
-              <div class="study-field">
-                <div class="field-label">تاریخ تصویربرداری</div>
-                <div class="field-value">{{ formatStudyDate(study) }}</div>
-              </div>
-              <div class="study-field">
-                <div class="field-label">خدمت تصویربرداری</div>
-                <div class="field-value">{{ study.studyDescription || '-' }}</div>
-              </div>
+      <div class="history-table">
+        <div class="history-head">
+          <span>مراجعه کننده</span>
+          <span>تاریخ تصویربرداری</span>
+          <span>خدمت تصویربرداری</span>
+        </div>
+        @for (study of studies(); track study.guid) {
+        <div class="history-row">
+          <span>{{ study.patientsName || '-' }}</span>
+          <span>{{ formatStudyDate(study) }}</span>
+          <span>{{ study.studyDescription || '-' }}</span>
+          <span>
+            <button
+              class="btn-row-action"
+              type="button"
+              [disabled]="openingStudyGuid() === study.guid"
+              (click)="openStudyImage(study)"
+            >
+              مشاهده تصویر
+            </button>
+          </span>
+        </div>
+        }
+      </div>
 
-              <button
-                class="btn-primary-fill view-image-btn"
-                type="button"
-                [disabled]="openingStudyGuid() === study.guid"
-                (click)="openStudyImage(study)">
-                مشاهده تصویر
-              </button>
-            </div>
-          }
-        </div>
       } @else {
-        <div class="study-table">
-          <div class="study-head">
-            <span>نام بیمار</span>
-            <span>شناسه بیمار</span>
-            <span>تاریخ مطالعه</span>
-            <span>کد رهگیری</span>
-          </div>
-          @for (study of studies(); track study.guid) {
-            <div class="study-row">
-              <span>{{ study.patientsName || '-' }}</span>
-              <span>{{ study.patientId || '-' }}</span>
-              <span>{{ study.studyDate || '-' }}</span>
-              <span>{{ study.tracingCode || '-' }}</span>
-            </div>
-          }
+      <div class="study-table">
+        <div class="study-head">
+          <span>نام بیمار</span>
+          <span>شناسه بیمار</span>
+          <span>تاریخ مطالعه</span>
+          <span>کد رهگیری</span>
         </div>
+        @for (study of studies(); track study.guid) {
+        <div class="study-row">
+          <span>{{ study.patientsName || '-' }}</span>
+          <span>{{ study.patientId || '-' }}</span>
+          <span>{{ study.studyDate || '-' }}</span>
+          <span>{{ study.tracingCode || '-' }}</span>
+        </div>
+        }
+      </div>
       }
     </div>
   </div>

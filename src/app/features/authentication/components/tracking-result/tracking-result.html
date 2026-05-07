@@ -1,0 +1,113 @@
+﻿<div class="main-container">
+  <div class="profile-card">
+    <div class="profile-header">
+      <div class="profile-user">
+        <div class="avatar">
+          <img src="/images/account-avatar.png" alt="User avatar" />
+        </div>
+        <div class="identity">
+          <div class="name">
+            اطلاعات کد رهگیری
+            @if (studyHistory().length > 0) {
+              <span [class.is-disabled]="loadingHistory()">و سوابق بیمار</span>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="profile-actions">
+        @if (studyHistory().length === 0) {
+        <button
+          class="btn-primary-fill history-btn"
+          type="button"
+          [disabled]="loadingHistory()"
+          (click)="loadStudyHistory()"
+        >
+          مشاهده سوابق بیمار
+        </button>
+        }
+
+        <button
+          class="btn-primary-fill"
+          type="button"
+          (click)="backToTracking()"
+        >
+          بازگشت
+        </button>
+      </div>
+    </div>
+
+    <div class="study-section">
+      @if (study(); as s) {
+      <div style="width: 100%; direction: rtl">
+        <h2>
+          نتیجه کد رهگیری
+          <span class="text-primary" style="text-decoration: underline"
+            >{{ trackingCode() || '-' }}#</span
+          >
+        </h2>
+      </div>
+      <div class="history-table">
+        <div class="history-head">
+          <span>نام بیمار</span>
+          <span>سن</span>
+          <span>موبایل</span>
+          <span>تاریخ</span>
+          <span>شرح مطالعه</span>
+          <span>عملیات</span>
+        </div>
+        <div class="history-row">
+          <span>{{ s.patientsName || '-' }}</span>
+          <span>{{ s.patientsAge || '-' }}</span>
+          <span>{{ s.mobileNumber || '-' }}</span>
+          <span>{{ s.studyDate || '-' }} {{ s.studyTime || '-' }}</span>
+          <span>{{ s.studyDescription || '-' }}</span>
+          <span>
+            <button class="btn-row-action" type="button" (click)="openImage()">
+              مشاهده تصویر
+            </button>
+          </span>
+        </div>
+      </div>
+
+      @if (loadingHistory()) {
+      <div class="empty mt-12">در حال دریافت سوابق بیمار...</div>
+      } @else if (historyLoaded() && studyHistory().length === 0) {
+      <div class="empty mt-12">سابقه‌ای برای بیمار یافت نشد.</div>
+      } @else if (studyHistory().length > 0) {
+      <div style="width: 100%; direction: rtl">
+        <h2>سوابق بیمار</h2>
+      </div>
+      <div class="history-table">
+        <div class="history-head">
+          <span>نام بیمار</span>
+          <span>سن</span>
+          <span>موبایل</span>
+          <span>تاریخ</span>
+          <span>شرح مطالعه</span>
+          <span>عملیات</span>
+        </div>
+        @for (item of studyHistory(); track item.guid) {
+        <div class="history-row">
+          <span>{{ item.patientsName || '-' }}</span>
+          <span>{{ item.patientsAge || '-' }}</span>
+          <span>{{ item.mobileNumber || '-' }}</span>
+          <span>{{ item.studyDate || '-' }} {{ item.studyTime || '-' }}</span>
+          <span>{{ item.studyDescription || '-' }}</span>
+          <span>
+            <button
+              class="btn-row-action"
+              type="button"
+              (click)="openHistoryImage(item)"
+            >
+              مشاهده تصویر
+            </button>
+          </span>
+        </div>
+        }
+      </div>
+      } } @else {
+      <div class="empty">اطلاعاتی برای نمایش یافت نشد.</div>
+      }
+    </div>
+  </div>
+</div>

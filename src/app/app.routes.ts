@@ -10,6 +10,13 @@ export const routes: Routes = [
         .then(c => c.TrackingCode),
     pathMatch: 'full'
   },
+  {
+    path: 'tracking-result',
+    loadComponent: () =>
+      import('@features/authentication/components/tracking-result/tracking-result')
+        .then(c => c.TrackingResult),
+    pathMatch: 'full'
+  },
 
   // صفحات محافظت‌شده
   {

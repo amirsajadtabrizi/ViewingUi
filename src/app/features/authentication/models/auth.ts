@@ -35,3 +35,16 @@ export interface ILoginResponse {
 export interface IUserInfo {
   username: string;
 }
+
+export interface IStudyByTracingCodeResponse {
+  guid: string;
+  mobileNumber: string;
+  name: string;
+  patientsAge: string;
+  patientsName: string;
+  studyDate: string;
+  studyDescription: string;
+  studyInstanceUid: string;
+  studyTime: string;
+  viewerUrl: string;
+}

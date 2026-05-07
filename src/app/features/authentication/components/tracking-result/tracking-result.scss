@@ -1,0 +1,270 @@
+.main-container {
+  min-height: 100%;
+  padding: 22px;
+  box-sizing: border-box;
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  border: 1px solid #dce4ef;
+  border-radius: 18px;
+  box-shadow: 0 14px 34px #10182814;
+  padding: 24px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  direction: rtl;
+  padding: 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e3eaf3;
+}
+
+.profile-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #d8e2ef;
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #102a4b;
+}
+
+.is-disabled {
+  display: none;
+}
+
+.role {
+  color: #5d708a;
+  font-size: 14px;
+}
+
+.profile-actions {
+  display: flex;
+  gap: 5px;
+  .btn-primary-fill {
+    min-height: 42px;
+    border-radius: 12px;
+    padding: 0 18px;
+    font-weight: 700;
+  }
+}
+
+.history-btn {
+  background-color: #0f766e !important;
+  border-color: #0f766e !important;
+}
+
+.study-section {
+  margin-top: 24px;
+}
+
+.study-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  direction: rtl;
+  margin-bottom: 12px;
+}
+
+.study-section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f2747;
+}
+
+.study-cards {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+.study-cards.single-card {
+  grid-template-columns: minmax(360px, 760px);
+  justify-content: center;
+}
+
+.study-card-item {
+  border: 1px solid #2f3f55;
+  border-radius: 14px;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 10px 22px #11182726;
+}
+
+.study-field {
+  display: flex;
+  flex-direction: row;
+  gap: 1px;
+  direction: rtl;
+}
+
+.field-value,
+.field-label {
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  border: 1px solid #000000;
+}
+
+.field-label {
+  flex: 0 0 34%;
+  font-weight: 700;
+  justify-content: center;
+  text-align: center;
+  color: #24364e;
+  background: #ffffff;
+  font-size: 16px;
+}
+
+.field-value {
+  flex: 1 1 auto;
+  color: #24364e;
+  justify-content: center;
+  text-align: center;
+  background: #ffffff;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.field-value.uid {
+  word-break: break-word;
+  font-size: 13px;
+}
+
+.view-image-btn {
+  width: 100%;
+  margin-top: 1px;
+  min-height: 56px;
+  border-radius: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.view-history-btn {
+  width: 100%;
+  margin-top: 1px;
+  min-height: 56px;
+  border-radius: 0 0 14px 14px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.view-history-btn[disabled] {
+  opacity: 0.7;
+}
+
+.history-table {
+  margin-top: 14px;
+  border: 1px solid #d8e3ef;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.history-head,
+.history-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.7fr 1fr 1fr 1.6fr 0.9fr;
+  gap: 10px;
+  padding: 10px 12px;
+  align-items: center;
+  direction: rtl;
+}
+
+.history-head {
+  background: #f2f6fb;
+  font-weight: 700;
+  font-size: 13px;
+  color: #1c3251;
+}
+
+.history-row {
+  border-top: 1px solid #e0e8f2;
+  font-size: 13px;
+  background: #fff;
+}
+
+.btn-row-action {
+  border: 1px solid #2b6cb0;
+  color: #2b6cb0;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mt-12 {
+  margin-top: 12px;
+}
+
+.empty {
+  font-size: 14px;
+  color: #60758e;
+  border: 1px dashed #c8d6e6;
+  border-radius: 12px;
+  padding: 20px 14px;
+  text-align: center;
+  background: #f8fbff;
+}
+
+@media (max-width: 640px) {
+  .main-container {
+    padding: 12px;
+  }
+
+  .profile-card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .profile-header {
+    flex-direction: column;
+    align-items: stretch;
+    direction: rtl;
+  }
+
+  .study-field {
+    flex-direction: column;
+  }
+
+  .study-cards.single-card {
+    grid-template-columns: 1fr;
+  }
+}
