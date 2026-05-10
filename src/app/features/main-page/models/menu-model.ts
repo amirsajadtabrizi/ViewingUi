@@ -19,8 +19,4 @@ export const MENU: IMenu[]  = [
       {isActive: false, visible: true ,isHeader: false, title: 'Server management', id: 'menu-server-management', level: 1, link: '/servers', icon: '', role:[1,5]},
     ]},
 
-  {isActive: false, visible: true ,isHeader: true, title: 'Services', id: 'menu-services', level: 0, link: '', icon: '',role: [1,5], subMenu: [
-      {isActive: false, visible: true ,isHeader: false, title: 'Imaging service', id: 'menu-imaging-service', level: 1, link: '/imaging-service', icon: 'visibility', role: [1,5]},
-      {isActive: false, visible: true ,isHeader: false, title: 'Imaging service category', id: 'menu-imaging-service-category', level: 1, link: '/imaging-service-category', icon: 'people_alt',role: [1,5]},
-    ]},
 ];

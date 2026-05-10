@@ -10,10 +10,12 @@ import {
   IRequestOtpRequest,
   IRequestResetPasswordOtpRequest,
   IResetPasswordRequest,
+  IStudyByTracingCodeResponse,
   IUserInfo,
   IVerifyOtpRequest,
   IVerifyResetPasswordOtpRequest
 } from '@authentication/models';
+import {IStudyGid} from '@study/models';
 import {Cookie} from '@core/services/cookie';
 
 interface TokenPayload {
@@ -23,6 +25,7 @@ interface TokenPayload {
 @Injectable({
   providedIn: 'root'
 })
+
 export class AuthService {
   private readonly ACCESS_TOKEN_KEY = 'access_token';
   private readonly REFRESH_TOKEN_KEY = 'refresh_token';
@@ -157,7 +160,14 @@ export class AuthService {
   }
 
   viewImageByTracingCode(tracingCode: string) {
-    return this.httpClient.post<string>(`${RouteTags.Study}ViewImageByTracingCode`, {tracingCode}, { responseType: 'text' as 'json' })
+    return this.httpClient.post<IStudyByTracingCodeResponse>(`${RouteTags.Study}GetStudyByTracingCode`, {tracingCode})
+  }
+
+  getUserStudiesByTracingCode(tracingCode: string) {
+    return this.httpClient.post<IStudyGid[] | { data?: IStudyGid[]; items?: IStudyGid[] }>(
+      `${RouteTags.Study}GetUserStudiesByTracingCode`,
+      {tracingCode}
+    );
   }
 
 }

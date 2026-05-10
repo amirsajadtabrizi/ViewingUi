@@ -1,5 +1,6 @@
-import {Component, signal} from '@angular/core';
+﻿import {Component, signal} from '@angular/core';
 import {FormGroup, Validators} from '@angular/forms';
+import {Router} from '@angular/router';
 import {finalize, Subject, takeUntil} from 'rxjs';
 
 import {AuthService} from '@core/services';
@@ -28,6 +29,7 @@ export class TrackingCode {
   loading = signal<boolean>(false);
 
   constructor(private authService: AuthService,
+              private router: Router,
               private snackBar: SnackBarAdapterService) { }
 
   ngOnInit() {
@@ -93,10 +95,12 @@ export class TrackingCode {
       takeUntil(this.destroy$))
       .subscribe({
         next: value => {
-          window.open(value, '_blank');
+          sessionStorage.setItem('tracking_code', this.formGroup.value.trackingCode);
+          sessionStorage.setItem('tracking_result', JSON.stringify(value));
+          this.router.navigate(['/tracking-result'], {state: {study: value}});
         },
-        error: error => {
-          this.snackBar.open('Sorry encountered an error!', 'error');
+        error: () => {
+          this.snackBar.open('کد رهگیری معتبر نیست یا خطایی رخ داده است.', 'error');
         }
       })
   }

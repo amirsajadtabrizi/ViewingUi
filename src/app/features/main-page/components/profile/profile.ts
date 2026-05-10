@@ -127,6 +127,8 @@ export class Profile {
     }
 
     const candidates = [
+      response?.viewerUrl,
+      response?.data?.viewerUrl,
       response?.url,
       response?.data?.url,
       response?.link,

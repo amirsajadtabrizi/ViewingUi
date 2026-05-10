@@ -1,11 +1,6 @@
 <div class="main-container">
   <div class="header">
     <div class="title">Studies</div>
-    @if (authService.getUserRole() == UserRoleEnum.SuperAdmin) {
-      <div>
-        <app-action-button [actions]="headerAction"></app-action-button>
-      </div>
-    }
   </div>
   <div class="filter">
     <app-study-filter (filteredValueEmitter)="setFilter($event)"></app-study-filter>

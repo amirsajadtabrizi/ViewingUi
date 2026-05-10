@@ -131,21 +131,6 @@ export class StudyFilter {
               //dateSidebar: 'hide'
             },
             {
-              key: 'status',
-              label: 'Study Status',
-              gridCssClass: 'd-flex-column mt-label-0 without-error',
-              width: '182px',
-              maxWidth: '182px',
-              controlType: 'select',
-              value: AttachmentStatusEnum.All,
-              placeHolder: 'select status ...',
-              dropDownValueField: 'value',
-              dropDownDescriptionField: 'label',
-              list: EnumTools.convertEnumToArray(AttachmentStatusEnum, '', '', false).map(m => {
-                return {value: m.id, label: m.name};
-              })
-            },
-            {
               key: 'modality',
               label: 'Modality',
               gridCssClass: 'd-flex-column mt-label-0 without-error',
